@@ -27,7 +27,7 @@ Then,
 * Open <code>calculate_X310_TwinRX_phase_sync_accuracy.grc</code> in <code>gr-doa/apps</code>. Ensure that parameters such as sample rate, tone frequency, gain etc. are the same values as <code>estimate_X310_TwinRX_constant_phase_offsets_and_save.grc</code>. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
 [[https://github.com/EttusResearch/wpi-twinrx-doa-demo/blob/publish_doa/gr-doa/img/view_corrected_offsets.png]]
-<br/> '''Figure 1:''' Expected phase aligned output waveforms. <br/><br/>
+<br/> '''Figure 1:''' Viewing the TwinRX's received streams with corrected phase offsets. <br/><br/>
 
 The USRP X310 equipped with two TwinRXs is now calibrated and ready for use. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action.
 
@@ -65,7 +65,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 # Verify that the angle of arrival as shown by the Compass widget matches the expected angle. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
 
 [[https://github.com/EttusResearch/wpi-twinrx-doa-demo/blob/publish_doa/gr-doa/img/source_at_90.png]]
-<br/> '''Figure 2:''' Compass needle when source is at 90&deg; to array. <br/>
+<br/> '''Figure 2:''' Compass widget showing a source at 90&deg; to the linear array. <br/>
 
 == Conclusion ==
 This page summarized the step-by-step process involved in calibrating a USRP X310 with two TwinRXs for constant relative phase offsets using the GNU Radio flowgraphs provided. As a follow-up, detailed steps for direction of arrival estimation, an application that fundamentally depends on accurate phase offset calibration across the receive streams have been provided. 
