@@ -56,7 +56,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 
 # In the host PC connected to the transmitter, open <code>run_DoA_transmitter.grc</code> in <code>gr-doa/apps</code>. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph. <br/>
 
-# In the host PC connected to the receiver, open <code>calibrate_lin_array_X310_TwinRX.grc</code>. If your array geometry is rectangular, open the corresponding flowgraph. Configure the flowgraph settings by providing the pilot target's DoA, the radio's ip-address etc. in <code>input_variables</code>. Select the path and config filename where the antenna array calibration coefficients will be stored. Execute the flowgraph. <br/>
+# In the host PC connected to the receiver, open <code>calibrate_lin_array_X310_TwinRX.grc</code>. Configure the flowgraph settings by providing the pilot target's DoA, the radio's ip-address etc. in <code>input_variables</code>. Select the path and config filename where the antenna array calibration coefficients will be stored. Execute the flowgraph. <br/>
 
 # Now, change the position of the transmitter and note the geometrical angle that is to be expected.<br/>
 
