@@ -60,7 +60,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 
 # Now, change the position of the transmitter and note the geometrical angle that is to be expected.<br/>
 
-# In the host PC connected to the receiver, open <code>run_MUSIC_lin_array_X310_TwinRX.grc</code> in <code>gr-doa/apps</code>. Configure the flowgraph settings by providing additional parameters to <code>input_variables</code>. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph. 
+# In the host PC connected to the receiver, open <code>run_MUSIC_calib_lin_array_X310_TwinRX.grc</code> in <code>gr-doa/apps</code>. Configure the flowgraph settings by providing additional parameters to <code>input_variables</code>. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph. 
 
 # Verify that the angle of arrival as shown by the Compass widget matches the expected angle. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
 
