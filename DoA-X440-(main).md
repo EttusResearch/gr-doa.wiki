@@ -1,3 +1,5 @@
+A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
+
 ## Table of Contents
 - [Introduction](#introduction) 
 - [Motivation](#motivation) 
