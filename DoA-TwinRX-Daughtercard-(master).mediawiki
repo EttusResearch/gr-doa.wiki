@@ -1,4 +1,6 @@
-legacy content. 
+A Demo of Phase Synchronization Capability of Ettus Research’s TwinRX Daughtercard (master)
+
+This is legacy content. If you are working with versions newer versions of Gnuradio & UHD try working with DoA X440 (main) instead. 
 
 == Introduction ==
 
