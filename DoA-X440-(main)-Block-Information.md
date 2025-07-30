@@ -18,10 +18,10 @@ This document provides comprehensive documentation for all blocks in the GNU Rad
 
 A specialized USRP source block optimized for X440 devices in DOA applications.
 
-#### Functionality
+**Functionality**: <br>
 This block provides a wrapper around the standard USRP source block with X440-specific optimizations. It supports multiple synchronized channels essential for direction finding applications.
 
-#### Parameters
+**Parameters**
 - **Samp Rate** (`samp_rate`): Sample rate in samples per second
   - Type: Float
   - Default: 1,000,000 Hz
@@ -53,7 +53,7 @@ This block provides a wrapper around the standard USRP source block with X440-sp
   - Default: "master_clock_rate=200e6"
   - Usage: Configure master clock and other device-specific settings
 
-#### Outputs
+**Outputs**
 - **out**: Complex baseband samples
   - Type: Complex
   - Multiplicity: Equal to `sources` parameter
@@ -68,10 +68,10 @@ This block provides a wrapper around the standard USRP source block with X440-sp
 
 Calibrates a uniform linear antenna array using a known pilot signal.
 
-#### Functionality
+**Functionality** <br>
 This block performs array calibration by processing the sample correlation matrix from array elements when a pilot signal at a known angle is present. It compensates for gain and phase mismatches between array elements.
 
-#### Parameters
+**Parameters**
 - **Normalized Spacing** (`norm_spacing`): Element spacing normalized by wavelength
   - Type: Float
   - Default: 0.5
@@ -88,7 +88,7 @@ This block performs array calibration by processing the sample correlation matri
   - Default: 45.0°
   - Range: Typically -90° to +90°
 
-#### Inputs/Outputs
+**Inputs/Outputs**
 - **Input**: Sample correlation matrix (complex, vector length = num_ant_ele²)
 - **Output**: Calibrated array response (complex, vector length = num_ant_ele)
 
@@ -97,10 +97,10 @@ This block performs array calibration by processing the sample correlation matri
 
 Estimates phase offsets between multiple input streams.
 
-#### Functionality
+**Functionality** <br>
 Computes phase differences between input channels relative to the first channel. Essential for correcting hardware-induced phase mismatches in multi-channel systems.
 
-#### Parameters
+**Parameters**
 - **Num. Inputs** (`num_inputs`): Number of input streams
   - Type: Integer
   - Default: 4
@@ -111,7 +111,7 @@ Computes phase differences between input channels relative to the first channel.
   - Default: 8192
   - Purpose: Allow streams to stabilize before estimation
 
-#### Inputs/Outputs
+**Inputs/Outputs**
 - **Input**: Complex data streams (multiplicity = num_inputs)
 - **Output**: Phase offset estimates (float, multiplicity = num_inputs-1)
 
@@ -120,10 +120,10 @@ Computes phase differences between input channels relative to the first channel.
 
 Applies stored phase corrections to multiple input channels.
 
-#### Functionality
+**Functionality** <br>
 Reads phase correction values from a configuration file and applies them to input streams to compensate for hardware phase mismatches.
 
-#### Parameters
+**Parameters**
 - **Num Ports** (`num_ports`): Number of input/output ports
   - Type: Integer
   - Default: 2
@@ -138,10 +138,10 @@ Reads phase correction values from a configuration file and applies them to inpu
 
 Applies gain and phase corrections to antenna array elements.
 
-#### Functionality
+**Functionality** <br>
 Uses stored calibration data to normalize the response of antenna array elements, ensuring uniform gain and phase response across the array.
 
-#### Parameters
+**Parameters**
 - **Num Antenna Elements** (`num_ant_ele`): Number of array elements
   - Type: Integer
   
@@ -158,10 +158,10 @@ Uses stored calibration data to normalize the response of antenna array elements
 
 Implements the MUSIC (Multiple Signal Classification) algorithm for DOA estimation.
 
-#### Functionality
+**Functionality** <br>
 The MUSIC algorithm exploits the orthogonality between signal and noise subspaces to estimate direction of arrival. It produces a pseudo-spectrum where peaks indicate DOA angles.
 
-#### Parameters
+**Parameters**
 - **Normalized Spacing** (`norm_spacing`): Element spacing / wavelength
   - Type: Float
   - Default: 0.5
@@ -182,7 +182,7 @@ The MUSIC algorithm exploits the orthogonality between signal and noise subspace
   - Default: 20
   - Usage: Higher values provide finer angular resolution
 
-#### Theory
+**Theory**
 MUSIC algorithm steps:
 1. Eigendecomposition of correlation matrix
 2. Separation of signal and noise subspaces
@@ -194,10 +194,10 @@ MUSIC algorithm steps:
 
 Implements the Root-MUSIC algorithm for improved DOA estimation.
 
-#### Functionality
+**Functionality** <br>
 Root-MUSIC is a polynomial-rooting version of MUSIC that provides more accurate DOA estimates and avoids the need for spectrum peak searching.
 
-#### Parameters
+**Parameters**
 - **Normalized Spacing** (`norm_spacing`): Element spacing / wavelength
   - Type: Float
   - Default: 0.5
@@ -212,7 +212,7 @@ Root-MUSIC is a polynomial-rooting version of MUSIC that provides more accurate 
   - Default: 4
   - Constraint: Must be > num_targets
 
-#### Advantages over MUSIC
+**Advantages over MUSIC**
 - No spectral peak search required
 - Higher accuracy near endfire directions
 - Computationally more efficient for small arrays
@@ -226,10 +226,10 @@ Root-MUSIC is a polynomial-rooting version of MUSIC that provides more accurate 
 
 Computes sample correlation matrices from input data streams.
 
-#### Functionality
+**Functionality** <br>
 Generates correlation matrices essential for DOA algorithms by computing E[x(t)x^H(t)] where x(t) is the array snapshot vector.
 
-#### Parameters
+**Parameters**
 - **Num Inputs** (`inputs`): Number of input channels
   - Type: Integer
   - Default: 1
@@ -253,10 +253,10 @@ Generates correlation matrices essential for DOA algorithms by computing E[x(t)x
 
 Locates peaks in input vectors (e.g., MUSIC pseudo-spectra).
 
-#### Functionality
+**Functionality** <br>
 Identifies local maxima in input data and converts peak locations to angle estimates. Essential for extracting DOA information from algorithm outputs.
 
-#### Parameters
+**Parameters**
 - **Num. Max. Values** (`num_max_vals`): Number of peaks to find
   - Type: Integer
   - Default: 1
@@ -273,7 +273,7 @@ Identifies local maxima in input data and converts peak locations to angle estim
   - Type: Float
   - Default: 180.0°
 
-#### Outputs
+**Outputs**
 - **max**: Peak values
 - **arg-max**: Peak locations (angles)
 
@@ -286,10 +286,10 @@ Identifies local maxima in input data and converts peak locations to angle estim
 
 Transmits DOA results via serial interface for servo control.
 
-#### Functionality
+**Functionality** <br>
 Converts GNU Radio float data to serial commands for controlling servo motors based on DOA estimates. Useful for implementing tracking systems.
 
-#### Parameters
+**Parameters**
 - **Serial Port** (`port`): Device path
   - Type: String
   - Default: "/dev/ttyUSB0"
@@ -316,10 +316,10 @@ Converts GNU Radio float data to serial commands for controlling servo motors ba
 
 Stores calibration results to configuration files.
 
-#### Functionality
+**Functionality** <br>
 Averages calibration estimates over multiple samples and saves gain and phase corrections for later use.
 
-#### Parameters
+**Parameters**
 - **Num Inputs** (`num_inputs`): Number of antenna elements
 - **Samples To Average** (`samples_to_average`): Averaging window size
 - **Config Filename** (`config_filename`): Output file path
@@ -329,7 +329,7 @@ Averages calibration estimates over multiple samples and saves gain and phase co
 
 Averages input streams and stores results.
 
-#### Parameters
+**Parameters**
 - **Num Inputs** (`num_inputs`): Number of input streams
 - **Samples To Average** (`samples_to_average`): Averaging window
 - **Config File** (`config_filename`): Output file path
@@ -339,7 +339,7 @@ Averages input streams and stores results.
 
 Finds maximum values in input streams and saves results.
 
-#### Parameters
+**Parameters**
 - **Num Inputs** (`num_inputs`): Number of input streams
 - **Samples To Find Max.** (`samples_to_findmax`): Sample window for maximum search
 - **Config File** (`config_filename`): Output file path
@@ -359,20 +359,21 @@ Finds maximum values in input streams and saves results.
 
 ### Parameter Selection Guidelines
 
-#### Array Spacing
+**Array Spacing**
 - Use d = λ/2 (norm_spacing = 0.5) for optimal performance
 - Smaller spacing reduces spatial aliasing but may decrease resolution
 - Larger spacing (>λ/2) causes ambiguities
 
-#### Snapshot Size
+**Snapshot Size**
 - Larger snapshots improve statistical accuracy
 - Trade-off with processing latency and tracking speed
 - Typical range: 512-4096 samples
 
-#### Number of Elements vs. Targets
+**Number of Elements vs. Targets**
 - Always ensure: num_ant_elements > num_targets
 - More elements improve resolution and accuracy
 - Minimum: 3 elements for 2D DOA estimation
+
 
 ### Performance Considerations
 
