@@ -24,12 +24,12 @@ This block provides a wrapper around the standard USRP source block with X440-sp
 **Parameters**
 - **Samp Rate** (`samp_rate`): Sample rate in samples per second
   - Type: Float
-  - Default: 1,000,000 Hz
+  - Default: 200e3 Hz
   - Range: Depends on X440 capabilities
   
 - **Center Freq** (`center_freq`): RF center frequency in Hz
   - Type: Float
-  - Default: 462 MHz
+  - Default: 446031250 Hz 
   - Usage: Set to the carrier frequency of the signal of interest
   
 - **Num Channels** (`sources`): Number of receive channels
@@ -45,7 +45,7 @@ This block provides a wrapper around the standard USRP source block with X440-sp
   
 - **Device Args** (`device_args`): Additional device configuration
   - Type: String
-  - Default: "master_clock_rate=200e6"
+  - Default: "master_clock_rate=250e6"
   - Usage: Configure master clock and other device-specific settings
 
 **Outputs**
@@ -81,7 +81,7 @@ This block performs array calibration by processing the sample correlation matri
 - **Pilot Angle** (`pilot_angle`): Known angle of pilot transmitter in degrees
   - Type: Float
   - Default: 45.0°
-  - Range: Typically -90° to +90°
+  - Range: Typically 0° to +180°
 
 **Inputs/Outputs**
 - **Input**: Sample correlation matrix (complex, vector length = num_ant_ele²)
