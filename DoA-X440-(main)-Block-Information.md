@@ -32,11 +32,6 @@ This block provides a wrapper around the standard USRP source block with X440-sp
   - Default: 462 MHz
   - Usage: Set to the carrier frequency of the signal of interest
   
-- **Gain Value** (`gain`): RF gain in dB
-  - Type: Float
-  - Default: 40 dB
-  - Range: Typically 0-76 dB (device dependent)
-  
 - **Num Channels** (`sources`): Number of receive channels
   - Type: Integer
   - Default: 4
