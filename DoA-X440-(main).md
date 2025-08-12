@@ -40,7 +40,7 @@ Then,
 * Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency, gain etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
 <img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 1: View the X440 received streams with corrected phase offsets" style="max-width:80%; height:auto;" />
-**Figure 1:** View of X440 received streams with corrected phase offsets.
+### Figure 1: View of X440 received streams with corrected phase offsets.
 
 The USRP X440 equipped is now calibrated and ready for use. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action. 
 
@@ -70,6 +70,10 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 4. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
 5. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph settings by providing additional parameters to input_variables. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
 6. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
+<img width="676" height="400" alt="Interpretation of the direction compared to the compass" src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886" />
+<br/>
+Figure 2: Interpretation of the direction compared to the compass 
+<br/>
 
 ## Conclusion
 This page summarized the step-by-step process involved in calibrating a USRP X440 for constant relative phase offsets using the GNU Radio flowgraphs provided. As a follow-up, detailed steps for direction of arrival estimation, an application that fundamentally depends on accurate phase offset calibration across the receive streams have been provided. 
