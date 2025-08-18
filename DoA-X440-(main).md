@@ -75,6 +75,28 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 Figure 2: Interpretation of the direction compared to the compass 
 <br/>
 
+
+## Actuator control
+Required Hardware:
+* BBC Micro:Bit 
+* [Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)
+> Alternatively, you may use another platform to control the servo motors.
+
+The [microbit](https://github.com/EttusResearch/gr-doa/tree/main/microbit) folder contains the following files:
+1. [microbit_makecode_with_ID.hex](https://github.com/EttusResearch/gr-doa/blob/main/microbit/microbit_makecode_with_ID.hex)
+2. [microbit_makecode_with_ID.py](https://github.com/EttusResearch/gr-doa/blob/main/microbit/microbit_makecode_with_ID.py)
+3. [servo_controller](https://github.com/EttusResearch/gr-doa/blob/main/microbit/servo_controller.py)
+
+Files 1 and 2 contain the firmware for the Micro:bit.
+To use the code:
+Simply drag and drop the .hex file onto your Micro:bit device.
+To modify the code:
+Open the .hex file in the [Micro:bit MakeCode editor](https://makecode.microbit.org/#).
+The servo control functionality uses the [pxt-Servo](https://github.com/waveshare/pxt-Servo) library, which you can explore or adapt to your platform. 
+File 3 is a Python script for controlling the servos via serial communication. This is mainly for debugging and testing
+
+This setup allows you to control the robot arm actuators using the Micro:bit and the provided code.
+
 ## Conclusion
 This page summarized the step-by-step process involved in calibrating a USRP X440 for constant relative phase offsets using the GNU Radio flowgraphs provided. As a follow-up, detailed steps for direction of arrival estimation, an application that fundamentally depends on accurate phase offset calibration across the receive streams have been provided. 
 
