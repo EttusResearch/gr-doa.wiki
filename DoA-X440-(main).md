@@ -94,7 +94,7 @@ To use the code:
 Simply drag and drop the .hex file onto your Micro:bit device.
 To modify the code:
 Open the .hex file in the [Micro:bit MakeCode editor](https://makecode.microbit.org/#).
-The servo control functionality uses the [pxt-Servo](https://github.com/waveshare/pxt-Servo) library, which you can explore or adapt to your platform. 
+The servo control functionality uses the [pxt-Servo](https://github.com/waveshare/pxt-Servo) library, which you can explore or adapt to your platform. <br>
 File 3 is a Python script for controlling the servos via serial communication. This is mainly for debugging and testing
 
 This setup allows you to control the robot arm actuators using the Micro:bit and the provided code.
