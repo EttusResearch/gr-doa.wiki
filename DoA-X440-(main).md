@@ -29,6 +29,7 @@ For this step the following items are needed:
 * 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
 * 1 30 dB attenuator.
 
+
 Then,
 * Connect the USRP X310 to the input port of the power splitter using a SMA cable and the 30 dB attenuator.
 * Connect the four output ports of the power splitter to the X440 via the 4 MMPX to SMA cables
@@ -60,7 +61,8 @@ The modules that implement MUSIC and Root-MUSIC algorithm utilize the relative p
 The detailed list of steps for MUSIC and Root-MUSIC demonstration using Ettus Research USRP X440, is shown below. In addition to the list of items indicated in the previous step, we also require: 
 1. 4 x VERT400 antennas  (or other antennas of your choice which have a good gain-phase relationship in your frequency band of choice).
 2. An analog sender for your frequency (either a USRP, one more antenna needed) or another sender. We used a Baofeng-Bf-88e-Series for the 446 MHz range.
-3. (Optional) An array fixture with variable antenna element separation distances and 4 equal length SMA-M to MMPX cables to connect the antennas held in place by the array fixture to the TX/RX ports of the X440. 
+3. (Optional) A filter dependent on your used frequency. 
+4. (Optional) An array fixture with variable antenna element separation distances and 4 equal length SMA-M to MMPX cables to connect the antennas held in place by the array fixture to the TX/RX ports of the X440. 
 
 IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency. Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
 
