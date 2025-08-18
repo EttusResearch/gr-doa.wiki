@@ -294,15 +294,16 @@ Converts GNU Radio float data to serial commands for controlling servo motors ba
   - Type: Integer
   - Default: 115200
   - Options: 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600
-  
-- **Data Format** (`data_format`): Output format
-  - Options: "csv" (Comma-Separated Values)
-  
-- **Num of Targets** (`num_max`): Expected number of targets
+
+- **Dimensions** (`num_max`): Expected number of Dimentions (relevant for actuator) i.e. does the actuator only act in the plane or up down as well.
   - Type: Integer
   - Default: 1
   
 - **Debug Output** (`debug`): Enable console debugging
+  - Type: Boolean
+  - Default: False
+
+- **enable_video** (`enable_video`): Enable Video Overlay
   - Type: Boolean
   - Default: False
 
