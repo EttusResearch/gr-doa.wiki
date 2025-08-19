@@ -22,6 +22,7 @@ Because of these advanced synchronization features, we developed a Direction of 
 The USRP X440 platform supports shared local oscillators (LOs) and common clock/time references across its dual-channel daughterboards, enabling coherent multi-channel reception. To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing.
 
 For this step the following items are needed:
+* 1 Computer with GNU Radio & UHD installed + suitable interface
 * 1 USRP X440
 * 1 USRP X310 with an UBX daughtercard. 
 * 1 SMA-M to SMA-M cables
@@ -32,13 +33,14 @@ For this step the following items are needed:
 
 Then,
 * Connect the USRP X310 to the input port of the power splitter using a SMA cable and the 30 dB attenuator.
-* Connect the four output ports of the power splitter to the X440 via the 4 MMPX to SMA cables
+* Connect the four output ports of the power splitter to the X440 via the 4 MMPX to SMA cables.
 * Connect the cables to the X440’s input ports in sequential order, starting from the left. For example:
 >- If using 4 channels: connect to A0, A1, A2, A3 with length matched cables.
 >- If using 8 channels: continue with B0, B1, B2, B3 with length matched cables.
+* In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Adjust the tone frequency, sample rate, and center frequency according to your specific use case, then execute the flowgraph. 
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `gr-doa/apps`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
-* In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in gr-doa/apps. Ensure that parameters such as sample rate, tone frequency, gain etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
-* Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency, gain etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
+* In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in gr-doa/apps. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
+* Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
 <img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 1: View the X440 received streams with corrected phase offsets" style="max-width:80%; height:auto;" />
 Figure 1: View of X440 received streams with corrected phase offsets.
@@ -61,13 +63,13 @@ The modules that implement MUSIC and Root-MUSIC algorithm utilize the relative p
 The detailed list of steps for MUSIC and Root-MUSIC demonstration using Ettus Research USRP X440, is shown below. In addition to the list of items indicated in the previous step, we also require: 
 1. 4 x VERT400 antennas  (or other antennas of your choice which have a good gain-phase relationship in your frequency band of choice).
 2. An analog sender for your frequency (either a USRP, one more antenna needed) or another sender. We used a Baofeng-Bf-88e-Series for the 446 MHz range.
-3. (Optional) A filter dependent on your used frequency. 
+3. (Optional) A filter dependent on your used frequency to prevent aliasing. 
 4. (Optional) An array fixture with variable antenna element separation distances and 4 equal length SMA-M to MMPX cables to connect the antennas held in place by the array fixture to the TX/RX ports of the X440. 
 
 IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency. Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
 
 1. Disconnect the cables connecting the transmitter and the receiver. Position the transmitter at a distance from the receiver antenna array and at a known angle.
-2. In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph.
+2. In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph. You can also choose to use a different transmitter if preferred.
 3. In the host PC connected to the receiver, open `calibrate_lin_array.grc`. Configure the flowgraph settings by providing the pilot target's DoA, the radio's ip-address etc. in input_variables. Select the path and config filename where the antenna array calibration coefficients will be stored. Execute the flowgraph.
 4. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
 5. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph settings by providing additional parameters to input_variables. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
