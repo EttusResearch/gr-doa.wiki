@@ -26,7 +26,7 @@ For this step the following items are needed:
 >- Execute the following command:
 >- uhd_image_loader --args type=x4xx,addr=127.0.0.1,fpga=X4_200
 * 1 USRP that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
-* 1 SMA-M to SMA-M cables to connect the splitter to the splitter 
+* 1 SMA-M to SMA-M cables to connect the splitter to the splitter.
 * 4 MMPX to SMA cables. These need to be the same length.
 * 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
 * 1 30 dB attenuator.
@@ -67,7 +67,7 @@ The detailed list of steps for MUSIC and Root-MUSIC demonstration using Ettus Re
 In addition to the list of items indicated in the calibration step, we also require: 
 1. 4 x VERT400 antennas  (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
 2. A transmitter for a continouous narrow band signal. We used a Baofeng-Bf-88e-Series for the 446 MHz range.
-3. (Optional) A filter dependent on your used frequency to prevent aliasing. 
+3. (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.  
 4. A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
 
 IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency. Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
