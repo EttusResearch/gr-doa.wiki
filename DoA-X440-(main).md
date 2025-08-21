@@ -3,8 +3,10 @@ A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
 ## Table of Contents
 - [Introduction](#introduction) 
 - [Motivation](#motivation) 
+- [Software](#Software)
 - [Relative Phase Offset Estimation and Correction](#relative-phase-offset-estimation-and-correction) 
 - [Direction-of-arrival Estimation: An Application](#direction-of-arrival-estimation-an-application) 
+- [Acutator Control](#Actuator-control)
 - [Conclusion](#conclusion) 
 - [References](#references)
 
@@ -13,12 +15,42 @@ This guide provides detailed instructions for evaluating the phase synchronizati
 
 ## Motivation 
 The X440 platform delivers advanced synchronization capabilities for multi-channel USRP (Universal Software Radio Peripheral) systems, addressing a critical requirement in applications such as MIMO, beamforming, and direction finding. Designed as a high-performance successor to earlier X Series radios, the X440 integrates two 4-channel daughterboards with a range from 30 MHZ TO 4 GHZ & 1.6 GHz Bandwidth. 
+## Software
+### Basic Dependencies
+
+    UHD >= 4.8.0.0
+    gnuradio >= 3.11.0.0
+    armadillo >= 12.6.7
+
+### Dependencies Needed for QA Testing
+
+    octave (Tested 8.4.0)
+    octave-signal (Tested 1.4.6)
+    scipy (Tested 1.16.0)
+    oct2py (Tested 5.8.0)
+
+### OSs Tested
+
+    Ubuntu 24.04
+
+### Installation
+
+    $ git clone https://github.com/EttusResearch/gr-doa
+    $ cd gr-doa
+    $ mkdir build
+    $ cd build
+    $ cmake ..
+    $ make
+    $ make test
+    $ sudo make install
+    $ sudo ldconfig
 
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
 
 For this step the following items are needed:
 * 1 Computer with GNU Radio & UHD installed + suitable interfaces (Ethernet)
+>- You find the installation guide & the dependencies for the oot module [here](https://github.com/EttusResearch/gr-doa/blob/main/README.md)
 * 1 USRP X440
 >- Connect the X440 to the desktop using one RJ45 cable for control communication.
 >- Use a QSFP28 connection to link the X440 to your desktop for data transfer.
@@ -38,6 +70,10 @@ Then,
 >- When using 4-channels: connect to A0, A1, A2, A3 with length matched cables.
 * Before proceeding with the next steps, ensure that the USRPs have reached their operating temperature to eliminate any temperature drift.
 * In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Adjust the tone frequency, sample rate, and center frequency according to your specific use case, then execute the flowgraph. 
+>- Parameters used for the PMR446 Band:
+>-   _Tone Frequency:_ 5 kHz 
+>-   _sample rate:_ 1 MHz 
+>-   _center frequency:_ 446031250 Hz
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `gr-doa/apps`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
 * In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in gr-doa/apps. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
 * Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
@@ -84,7 +120,7 @@ Figure 2: Interpretation of the direction compared to the compass
 <br/>
 
 
-## Actuator control
+## Actuator-control
 The actuator is an additional hardware component included in the gr-doa oot module. This robotic arm platform receives information about the transmitter through a serial USB connection, allowing it to track and follow the transmitter's location.
 Required Hardware:
 * BBC Micro:Bit 
@@ -107,9 +143,11 @@ The servo control functionality uses the [pxt-Servo](https://github.com/waveshar
 File 3 is a Python script for controlling the servos via serial communication. This is mainly for debugging and testing
 
 This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure X. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
+<br/>
 <img width="994" height="511" alt="grafik" src="https://github.com/user-attachments/assets/21af3e63-4fdd-4ce6-ba96-f2000f5777a1" />
+<br/>
 Figure 3: Serial Connection
-
+<br/>
 ## Conclusion
 This page summarized the step-by-step process involved in calibrating a USRP X440 for constant relative phase offsets using the GNU Radio flowgraphs provided. As a follow-up, detailed steps for direction of arrival estimation, an application that fundamentally depends on accurate phase offset calibration across the receive streams have been provided. 
 
