@@ -45,6 +45,18 @@ The X440 platform delivers advanced synchronization capabilities for multi-chann
     $ sudo make install
     $ sudo ldconfig
 
+## Hardware that is needed
+* 1 Computer with GNU Radio & UHD installed + suitable interfaces (Ethernet)
+* 1 USRP X440
+* 1 USRP that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
+* 1 SMA-M to SMA-M cable to connect the splitter to the splitter.
+* 4 SMA-M to SMA-M  cables. These need to be the same length. We used 2 meter long cables. 
+* 4 MMPX to SMA cables. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
+* 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
+* 4 VERT400 antennas  (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
+* A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
+* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.
+
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
 
@@ -58,14 +70,19 @@ For this step the following items are needed:
 >- Execute the following command:
 >- uhd_image_loader --args type=x4xx,addr=127.0.0.1,fpga=X4_200
 * 1 USRP that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
-* 1 SMA-M to SMA-M cables to connect the splitter to the splitter.
-* 4 MMPX to SMA cables. These need to be the same length.
+* 1 SMA-M to SMA-M cable to connect the splitter to the splitter.
+* 4 SMA-M to SMA-M  cables. These need to be the same length. We used 2 meter long cables. 
+* 4 MMPX to SMA cables. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
 * 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
 * 1 30 dB attenuator.
+* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.
 
 Then,
-* Connect the USRP X310 to the input port of the power splitter using a SMA cable and the 30 dB attenuator.
-* Connect the four output ports of the power splitter to the X440 using the four MMPX to SMA cables.
+* Connect the USRP X310 to the input port of the power splitter using an SMA cable with a 30 dB attenuator.
+* Connect the four output ports of the power splitter to four SMA-M to SMA-M cables.
+* Connect each SMA-M to SMA-M cable to its respective filter.
+* Connect each filter to the corresponding MMPX to SMA cable.
+* Connect the MMPX to SMA cables to the X440 using the four MMPX to SMA connections.
 * Connect the MMPX cables to the X440’s input ports in sequential order, starting from the left. For example:
 >- When using 4-channels: connect to A0, A1, A2, A3 with length matched cables.
 * Before proceeding with the next steps, ensure that the USRPs have reached their operating temperature to eliminate any temperature drift.
@@ -79,7 +96,9 @@ Then,
 * Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
 <img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 1: View the X440 received streams with corrected phase offsets" style="max-width:80%; height:auto;" />
+<br/>
 Figure 1: view_op_with_corrected_phase_offsets.grc
+<br/>
 
 The relative phase offsets between antenna ports are now estimated and stored for use in an applicaiton for the X440. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action. 
 
@@ -102,8 +121,8 @@ The modules that implement MUSIC and Root-MUSIC algorithm utilize the relative p
 The detailed list of steps for MUSIC and Root-MUSIC demonstration using Ettus Research USRP X440, is shown below. 
 In addition to the list of items indicated in the calibration step, we also require: 
 1. 4 x VERT400 antennas  (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
-2. A transmitter for a continouous narrow band signal. We used a Baofeng-Bf-88e-Series for the 446 MHz range.
-3. (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.  
+2. A metallic ground plane for the antennas
+3. A transmitter for a continouous narrow band signal. We used a Baofeng-Bf-88e-Series for the 446 MHz range. 
 4. A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
 
 IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency. Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
