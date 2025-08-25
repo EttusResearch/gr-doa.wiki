@@ -16,6 +16,7 @@ This guide provides detailed instructions for evaluating the phase synchronizati
 ## Motivation 
 The X440 platform delivers advanced synchronization capabilities for multi-channel USRP (Universal Software Radio Peripheral) systems, addressing a critical requirement in applications such as MIMO, beamforming, and direction finding. Designed as a high-performance successor to earlier X Series radios, the X440 integrates two 4-channel daughterboards with a range from 30 MHZ TO 4 GHZ & 1.6 GHz Bandwidth. 
 ## Software
+Below are the tested versions of the code and the associated dependencies.
 ### Basic Dependencies
 
     UHD >= 4.8.0.0
@@ -28,6 +29,9 @@ The X440 platform delivers advanced synchronization capabilities for multi-chann
     octave-signal (Tested 1.4.6)
     scipy (Tested 1.16.0)
     oct2py (Tested 5.8.0)
+
+### Dependencies Needed for actuator camera
+    cv2 >= 4.11.0
 
 ### OSs Tested
 
@@ -167,6 +171,8 @@ This setup enables you to control the robot arm actuators using the Micro:bit an
 <br/>
 Figure 3: Serial Connection
 <br/>
+
+To further enhance the functionality, you can run the [video_overlay_streamer.py](https://github.com/EttusResearch/gr-doa/blob/main/python/doa/video_overlay_streamer.py) script, found in the `python/doa directory`, in a separate terminal window. This allows you to attach a camera to the actuator, enabling the camera to physically follow the transmitter as the robotic arm moves. By integrating a visual perspective, you gain real-time visual tracking of the transmitter, providing a comprehensive view of the environment.
 ## Conclusion
 This page summarized the step-by-step process involved in calibrating a USRP X440 for constant relative phase offsets using the GNU Radio flowgraphs provided. As a follow-up, detailed steps for direction of arrival estimation, an application that fundamentally depends on accurate phase offset calibration across the receive streams have been provided. 
 
