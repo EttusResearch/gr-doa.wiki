@@ -66,7 +66,7 @@ To fully leverage this capability in phase-sensitive applications such as beamfo
 
 For this step the following items are needed:
 * 1 Computer with GNU Radio & UHD installed + suitable interfaces (Ethernet)
->- You find the installation guide & the dependencies for the oot module [here](https://github.com/EttusResearch/gr-doa/blob/main/README.md)
+>- You find the installation guide & the dependencies for the oot module [here](#Software)
 * 1 USRP X440
 >- Connect the X440 to the desktop using one RJ45 cable for control communication.
 >- Use a QSFP28 connection to link the X440 to your desktop for data transfer.
