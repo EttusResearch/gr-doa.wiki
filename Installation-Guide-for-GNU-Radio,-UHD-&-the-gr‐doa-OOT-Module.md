@@ -102,3 +102,5 @@ make -j$(nproc)
 make test
 make install
 ```
+
+## For the full bring-up and demonstration process, please refer to the [DoA X440 (main)](https://github.com/EttusResearch/gr-doa/wiki/DoA-X440-%28main%29) wiki page.
