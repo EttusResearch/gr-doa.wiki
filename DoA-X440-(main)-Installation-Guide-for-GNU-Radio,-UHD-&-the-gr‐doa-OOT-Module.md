@@ -38,7 +38,7 @@ sudo udevadm trigger
 
 ## Installation GNU Radio with prefix:
 ``` bash
-sudo apt install libspdlog-dev, pybind11-dev, libvolk-dev, libsndfile1-dev
+sudo apt install libspdlog-dev pybind11-dev libvolk-dev libsndfile1-dev
 cd ~/workarea/
 git clone --recursive https://github.com/gnuradio/gnuradio
 cd ~/workarea/gnuradio
@@ -73,34 +73,60 @@ source setup.env
 ```
 
 
-## Python virtual environment for gr-doa OOT:
+## Setup for gr-doa OOT Module with Python Virtual Environment
 ``` bash
-sudo apt install python3-venv -y
-cd ~/workarea/gr-doa
-python3 -m venv venv
-source venv/bin/activate
-pip install --upgrade pip
-pip install oct2py scipy "numpy<2" pyserial
-# to deactivate
-deacti vate
-# to activate
-source ~/workarea/gr-doa/venv/bin/activate
-```
-## Install gr-doa OOT Module:
-```bash
-sudo apt install libarmadillo-dev
-sudo apt install -y octave
-sudo apt install python3-scipy
 
-cd ~/workarea/
+# Install system dependencies
+sudo apt update
+sudo apt install -y \
+    python3-venv \
+    libarmadillo-dev \
+    octave \
+    python3-scipy
+```
+## Clone the Project and Set Up the Python Virtual Environment
+``` bash
+# Clone the repository
+cd ~/workarea
 git clone https://github.com/EttusResearch/gr-doa.git
 cd gr-doa
+
+# Create and activate the virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Upgrade pip and install Python dependencies
+pip install --upgrade pip
+pip install "numpy<2" scipy oct2py pyserial
+```
+## Build and Install gr-doa
+``` bash
+# Create build directory
 mkdir build
 cd build
-cmake -DPYTHON_EXECUTABLE=$VIRTUAL_ENV/bin/python -DCMAKE_INSTALL_PREFIX=~/workarea/installs -DGnuradio_DIR=~/workarea/installs/lib/cmake/gnuradio ../
+
+# Configure CMake (including NumPy headers)
+cmake -DPYTHON_EXECUTABLE=$VIRTUAL_ENV/bin/python \
+      -DCMAKE_INSTALL_PREFIX=~/workarea/installs \
+      -DGnuradio_DIR=~/workarea/installs/lib/cmake/gnuradio \
+      -DCMAKE_CXX_FLAGS="-I$($VIRTUAL_ENV/bin/python -c 'import numpy; print(numpy.get_include())')" \
+      ../
+
+# Compile, test, and install
 make -j$(nproc)
 make test
 make install
 ```
+## Managing the Virtual Environment
+``` bash
+# To activate:
+source ~/workarea/gr-doa/venv/bin/activate
 
+# To deactivate:
+deactivate
+```
+## Run GNU Radio
+``` bash
+gnuradio-companion
+```
 ## For the full bring-up and demonstration process, please refer to the [DoA X440 (main)](https://github.com/EttusResearch/gr-doa/wiki/DoA-X440-%28main%29) wiki page.
