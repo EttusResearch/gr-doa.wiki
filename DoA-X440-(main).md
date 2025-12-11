@@ -82,12 +82,12 @@ For this step the following items are needed:
 * (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.
 
 Then,
-* Connect the USRP X310 to the input port of the power splitter using an SMA cable with a 30 dB attenuator.
+* Connect the USRP X310 TX/RX channel to the input port of the power splitter using an SMA cable.
 * Connect the four output ports of the power splitter to four SMA-M to SMA-M cables.
 * Connect each SMA-M to SMA-M cable to its respective filter.
 * Connect each filter to the corresponding MMPX to SMA cable.
-* Connect the MMPX to SMA cables to the X440 using the four MMPX to SMA connections.
-* Connect the MMPX cables to the X440’s input ports in sequential order, starting from the left. For example:
+* Connect the MMPX to SMA cables to the X440 TX/RX port using the four MMPX to SMA connections.
+>- Connect the MMPX cables to the X440’s input ports in sequential order, starting from the left. For example:
 >- When using 4-channels: connect to A0, A1, A2, A3 with length matched cables.
 * Before proceeding with the next steps, ensure that the USRPs have reached their operating temperature to eliminate any temperature drift.
 * In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Adjust the tone frequency, sample rate, and center frequency according to your specific use case, then execute the flowgraph. 
