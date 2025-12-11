@@ -139,13 +139,19 @@ In addition to the list of items indicated in the calibration step, we also requ
 4. A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
 
 IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency. Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
-
-1. Disconnect the cables connecting the transmitter and the receiver. Position the transmitter at a distance from the receiver antenna array and at a known angle.
-2. In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph. You can also choose to use a different transmitter if preferred.
-3. In the host PC connected to the receiver, open `calibrate_lin_array.grc`. Configure the flowgraph settings by providing the pilot target's DoA, the radio's ip-address etc. in input_variables. Choose the same parameters as in the Relative Phase Offset Estimation and Correction step. Select the path and config filename where the antenna array calibration coefficients will be stored. Execute the flowgraph.
-4. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
-5. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph input_variables by providing with the same parameters as in the steps before. Make sure that the RelativePhaseOffsets & AntennaCalibration files are available. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
-6. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
+1. Disconnect the four cables currently connected to the splitter.  
+2. Connect the transmitter cable to the single transmitter antenna.  
+3. Connect the remaining four cables to the antenna array, ensuring the correct order:  
+   - **ch0 → Ant0**  
+   - **ch1 → Ant1**  
+   - **ch2 → Ant2**  
+   - **ch3 → Ant3**
+4. Position the transmitter at a distance from the receiver antenna array and at a known angle.
+5. In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph. You can also choose to use a different transmitter if preferred.
+6. In the host PC connected to the receiver, open `calibrate_lin_array.grc`. Configure the flowgraph settings by providing the pilot target's DoA, the radio's ip-address etc. in input_variables. Choose the same parameters as in the Relative Phase Offset Estimation and Correction step. Select the path and config filename where the antenna array calibration coefficients will be stored. Execute the flowgraph.
+7. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
+8. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph input_variables by providing with the same parameters as in the steps before. Make sure that the RelativePhaseOffsets & AntennaCalibration files are available. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
+9. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
 <img width="676" height="400" alt="Interpretation of the direction compared to the compass" src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886" />
 <br/>
 Figure 2: Interpretation of the direction compared to the compass 
