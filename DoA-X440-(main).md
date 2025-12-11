@@ -78,7 +78,6 @@ For this step the following items are needed:
 * 4 SMA-M to SMA-M  cables. These need to be the same length. We used 2 meter long cables. 
 * 4 MMPX to SMA cables. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
 * 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
-* 1 30 dB attenuator.
 * (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.
 
 Then,
@@ -90,11 +89,21 @@ Then,
 >- Connect the MMPX cables to the X440’s input ports in sequential order, starting from the left. For example:
 >- When using 4-channels: connect to A0, A1, A2, A3 with length matched cables.
 * Before proceeding with the next steps, ensure that the USRPs have reached their operating temperature to eliminate any temperature drift.
-* In the host PC connected to the transmitter, open `run_DoA_transmitter.grc` in `gr-doa/apps`. Adjust the tone frequency, sample rate, and center frequency according to your specific use case, then execute the flowgraph. 
->- Parameters used for the PMR446 Band:
->-   _Tone Frequency:_ 5 kHz 
->-   _sample rate:_ 1 MHz 
->-   _center frequency:_ 446031250 Hz
+### Configure the Transmitter
+* On the host PC connected to the **transmitter**, open the GNU Radio flowgraph:
+`gr-doa/apps/run_DoA_transmitter.grc`
+To open the file, launch **GNU Radio Companion**, go to **File → Open**, and select the flowgraph.  
+Next, adjust the following parameters in the `input_variables` block to match your specific use case:
+
+  - Parameters used for the PMR446 Band:  
+    - _Tone Frequency:_ 5 kHz  
+    - _Sample Rate:_ 1 MHz  
+    - _Center Frequency:_ 446031250 Hz  
+
+  After setting the parameters, **generate the Python file** for the flowgraph by clicking the **Build (gear icon)** button in the GNU Radio GUI.  
+  Once the Python file is created, you can **run the transmitter** by executing the generated Python script in a seperated console. <br>
+  **Best Practice:** Run all flowgraphs as Python scripts in separate consoles rather than directly from the GNU Radio GUI.
+
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `gr-doa/apps`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
 * In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in gr-doa/apps. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
 * Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
@@ -159,13 +168,13 @@ The [microbit](https://github.com/EttusResearch/gr-doa/tree/main/microbit) folde
 
 Files 1 and 2 contain the firmware for the Micro:bit.
 To use the code:
-Simply drag and drop the .hex file onto your Micro:bit device.
+Simply drag and drop the .hex file onto your Micro:bit device. The Device can be found in the file explorer as an external drive. 
 To modify the code:
 Open the .hex file in the [Micro:bit MakeCode editor](https://makecode.microbit.org/#).
 The servo control functionality uses the [pxt-Servo](https://github.com/waveshare/pxt-Servo) library, which you can explore or adapt to your platform. <br>
 File 3 is a Python script for controlling the servos via serial communication. This is mainly for debugging and testing
 
-This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure X. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
+This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure 3. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
 <br/>
 <img width="994" height="511" alt="grafik" src="https://github.com/user-attachments/assets/21af3e63-4fdd-4ce6-ba96-f2000f5777a1" />
 <br/>
