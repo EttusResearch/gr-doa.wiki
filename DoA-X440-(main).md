@@ -37,6 +37,7 @@ Below are the tested versions of the code and the associated dependencies.
 
     Ubuntu 24.04
 
+# Installation Guide for GNU Radio, UHD & the gr‐doa OOT Module
 ## Short Installation
 
     git clone https://github.com/EttusResearch/gr-doa
