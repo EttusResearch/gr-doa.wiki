@@ -236,7 +236,7 @@ Next, adjust the following parameters in the `input_variables` block to match yo
 
 <img width="960" height="504" alt="grafik" src="https://github.com/user-attachments/assets/3cae75fc-f3b3-4c7e-86c2-35f19a4885a5" />
 <br/>
-Figure 2: Running the programms in multiple consoles 
+Figure 1: Running the programms in multiple consoles 
 <br/>
 <br/>
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `gr-doa/apps`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
