@@ -4,6 +4,7 @@ A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
 - [Introduction](#introduction) 
 - [Motivation](#motivation) 
 - [Software](#Software)
+- [Installation Guide](#installation-guide-for-gnu-radio-uhd--the-grdoa-oot-module)
 - [Relative Phase Offset Estimation and Correction](#relative-phase-offset-estimation-and-correction) 
 - [Direction-of-arrival Estimation: An Application](#direction-of-arrival-estimation-an-application) 
 - [Acutator Control](#Actuator-control)
