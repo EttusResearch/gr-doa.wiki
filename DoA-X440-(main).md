@@ -234,13 +234,18 @@ Next, adjust the following parameters in the `input_variables` block to match yo
   Once the Python file is created, you can **run the transmitter** by executing the generated Python script in a seperated console. <br>
   **Best Practice:** Run all flowgraphs as Python scripts in separate consoles rather than directly from the GNU Radio GUI.
 
+<img width="960" height="504" alt="grafik" src="https://github.com/user-attachments/assets/3cae75fc-f3b3-4c7e-86c2-35f19a4885a5" />
+<br/>
+Figure 2: Running the programms in multiple consoles 
+<br/>
+<br/>
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `gr-doa/apps`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
 * In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in gr-doa/apps. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
 * Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
-<img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 1: View the X440 received streams with corrected phase offsets" style="max-width:80%; height:auto;" />
+<img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
 <br/>
-Figure 1: view_op_with_corrected_phase_offsets.grc
+Figure 2: view_op_with_corrected_phase_offsets.grc
 <br/>
 
 The relative phase offsets between antenna ports are now estimated and stored for use in an applicaiton for the X440. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action. 
@@ -284,7 +289,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 9. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
 <img width="676" height="400" alt="Interpretation of the direction compared to the compass" src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886" />
 <br/>
-Figure 2: Interpretation of the direction compared to the compass 
+Figure 1: Interpretation of the direction compared to the compass 
 <br/>
 
 
