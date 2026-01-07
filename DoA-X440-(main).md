@@ -181,7 +181,10 @@ gnuradio-companion
 ```
 
 ## Hardware that is needed
-* 1 Computer with GNU Radio & UHD installed + suitable interfaces (Ethernet)
+* 1 Computer with GNU Radio & UHD installed 
+<br/> Interfaces used:
+>- 2x Ethernet RJ45 - one for USRP X310 & one for the USRP X440 controll connection
+>- 1x SFP+ - for the data connection to the X440
 * 1 USRP X440
 * 1 USRP that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
 * 1 SMA-M to SMA-M cable to connect the splitter to the splitter.
@@ -240,6 +243,7 @@ Next, adjust the following parameters in the `input_variables` block to match yo
 Figure 1: Running the programms in multiple consoles 
 <br/>
 <br/>
+
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `gr-doa/apps`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
 * In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in gr-doa/apps. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
 * Open `calculate_phase_sync_accuracy.grc` in `gr-doa/apps`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
