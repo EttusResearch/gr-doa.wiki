@@ -12,10 +12,10 @@ A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
 - [References](#references)
 
 # Introduction
-This guide provides detailed instructions for evaluating the phase synchronization capabilities of the X440 USRP. The X440 supports high-precision phase coherent operations across multiple channels, with only minor, consistent relative phase offsets. In the following sections, we outline a straightforward method to assess the accuracy of the achieved phase synchronization. We then present a practical application that highlights the critical role of precise phase alignment in modern wireless communication systems.
+This guide provides detailed instructions for evaluating the phase synchronization capabilities of the X440 USRP by implementing the MUSIC algorithm. The X440 platform delivers advanced synchronization capabilities for multi-channel USRP (Universal Software Radio Peripheral) systems, addressing a critical requirement in applications such as MIMO, beamforming, and direction finding. <br>
+Designed as a high-performance successor to earlier X Series radios, the X440 supports high-precision phase-coherent operations across multiple channels, with only minor, consistent relative phase offsets. It integrates two 4-channel daughterboards covering a frequency range from 30 MHz to 4 GHz with 1.6 GHz bandwidth, making it ideal for modern wireless communication systems.
+In the following sections, we outline a straightforward method to assess the accuracy of the achieved phase synchronization and present a practical application that highlights the critical role of precise phase alignment in advanced wireless technologies.
 
-# Motivation 
-The X440 platform delivers advanced synchronization capabilities for multi-channel USRP (Universal Software Radio Peripheral) systems, addressing a critical requirement in applications such as MIMO, beamforming, and direction finding. Designed as a high-performance successor to earlier X Series radios, the X440 integrates two 4-channel daughterboards with a range from 30 MHZ TO 4 GHZ & 1.6 GHz Bandwidth. 
 # Software
 Below are the tested versions of the code and the associated dependencies.
 ### Basic Dependencies
@@ -39,6 +39,7 @@ Below are the tested versions of the code and the associated dependencies.
     Ubuntu 24.04
 
 # Installation Guide for GNU Radio, UHD & the gr‐doa OOT Module
+This section provides a quick and straightforward method to install the gr-doa Out-Of-Tree (OOT) module system-wide. It is ideal for users who want to get started immediately without managing multiple versions or custom environments. By following these steps, you will have the module compiled and integrated with GNU Radio using the default system paths.
 ## Short Installation
 
     git clone https://github.com/EttusResearch/gr-doa
@@ -180,49 +181,58 @@ deactivate
 gnuradio-companion
 ```
 
-## Hardware that is needed
-* 1 Computer with GNU Radio & UHD installed 
-<br/> Interfaces used:
->- 2x Ethernet RJ45 - one for USRP X310 & one for the USRP X440 controll connection
+## Hardware that you will need to complete the Demo
+* 1 **Computer** with GNU Radio & UHD installed <br/>
+Interfaces used:
+>- 2x Ethernet RJ45 - one for USRP X310 & one for the USRP X440 control connection
 >- 1x SFP+ - for the data connection to the X440
-* 1 USRP X440
-* 1 USRP that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
-* 1 SMA-M to SMA-M cable to connect the splitter to the splitter.
-* 4 SMA-M to SMA-M  cables. These need to be the same length. We used 2 meter long cables. 
-* 4 MMPX to SMA cables. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
-* 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
-* 4 VERT400 antennas  (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
-* A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
-* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.
+* 1 **USRP X440**
+* 1 **USRP** that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
+* 1 **SMA-M to SMA-M cable** with the length of your chouce.
+* 4 **SMA-M to SMA-M  cables**. These need to be the same length for better phase alignment. We used 2 meter long cables. 
+* 4 **MMPX to SMA cables**. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
+* 1 **four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+).
+* 4 **VERT400 antennas** (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
+* A **linear array fixture** with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
+* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup. 
+
+### For using the actuator you will also need:
+* **BBC Micro:Bit** 
+* [Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)
+> Alternatively, you may use another platform to control the servo motors.
+* A **webcam** that can be connected to the PC via USB
 
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
 
-For this step the following items are needed:
-* 1 Computer with GNU Radio & UHD installed + suitable interfaces (Ethernet)
->- You find the installation guide & the dependencies for the oot module [here](#Software)
-* 1 USRP X440
->- Connect the X440 to the desktop using one RJ45 cable for control communication.
->- Use a QSFP28 connection to link the X440 to your desktop for data transfer.
->- Access the device via SSH.
->- Execute the following command:
->- uhd_image_loader --args type=x4xx,addr=127.0.0.1,fpga=X4_200
-* 1 USRP that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
-* 1 SMA-M to SMA-M cable to connect the splitter to the splitter.
-* 4 SMA-M to SMA-M  cables. These need to be the same length. We used 2 meter long cables. 
-* 4 MMPX to SMA cables. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
-* 1 four-way power splitter (e.g., Mini-Circuits ZFRSC-4-842+).
-* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup.
+### For this step the following items are needed:
+* **1 Computer** with GNU Radio & UHD installed + suitable interfaces (Ethernet)  
+  > You can find the installation guide and dependencies for the OOT module here.  
+* **1 USRP X440**  
+* **1 USRP** that covers the frequency range of interest (e.g., USRP X310 with UBX daughtercards)  
+* **1 SMA-M to SMA-M cable** to connect the splitter input.  
+* **4 SMA-M to SMA-M cables** (same length, e.g., 2 meters).  
+* **4 MMPX to SMA cables** (same length, e.g., 763576-0R152, 0.152 cm).  
+* **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+).  
+* *(Optional)* A filter for your frequency range to prevent aliasing (e.g., VLFG-400+).  
 
-Then,
-* Connect the USRP X310 TX/RX channel to the input port of the power splitter using an SMA cable.
-* Connect the four output ports of the power splitter to four SMA-M to SMA-M cables.
-* Connect each SMA-M to SMA-M cable to its respective filter.
-* Connect each filter to the corresponding MMPX to SMA cable.
-* Connect the MMPX to SMA cables to the X440 TX/RX port using the four MMPX to SMA connections.
->- Connect the MMPX cables to the X440’s input ports in sequential order, starting from the left. For example:
->- When using 4-channels: connect to A0, A1, A2, A3 with length matched cables.
-* Before proceeding with the next steps, ensure that the USRPs have reached their operating temperature to eliminate any temperature drift.
+### Then
+1. Connect the USRP X310 TX/RX channel to the input port of the power splitter using an SMA cable.  
+2. Connect the four output ports of the power splitter to four SMA-M to SMA-M cables.  
+3. Attach each SMA-M to SMA-M cable to its respective filter.  
+4. Connect each filter to the corresponding MMPX to SMA cable.  
+5. Connect the MMPX to SMA cables to the X440 TX/RX ports using the four MMPX connections:  
+   > Connect the MMPX cables to the X440’s input ports in sequential order, starting from the left. For example:  
+   > When using 4 channels: connect to A0, A1, A2, A3 with length-matched cables.  
+6. Connect the X440 to the desktop:  
+   * Use one RJ45 cable for control communication.  
+   * Use a QSFP28 connection for high-speed data transfer.  
+7. Access the X440 via SSH and load the FPGA image:  
+   ```bash
+   uhd_image_loader --args type=x4xx,addr=127.0.0.1,fpga=X4_200
+8. Connect the USRP X310 to the desktop:
+   * Use an SFP+ fiber cable for 10 Gigabit Ethernet (10GbE) connectivity.
+
 ### Configure the Transmitter
 * On the host PC connected to the **transmitter**, open the GNU Radio flowgraph:
 `gr-doa/apps/run_DoA_transmitter.grc`
@@ -304,6 +314,7 @@ Required Hardware:
 * BBC Micro:Bit 
 * [Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)
 > Alternatively, you may use another platform to control the servo motors.
+* A webcam that can be connected to the PC via USB
 
 When assembling the Waveshare 4-DOF Metal Robot Arm, ensure that the servo is positioned to operate exclusively within the horizontal plane.
 
