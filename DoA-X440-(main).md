@@ -182,16 +182,30 @@ gnuradio-companion
 ```
 
 ## Hardware that you will need to complete the Demo
-* 1 **Computer** with GNU Radio & UHD installed <br/>
-Interfaces used:
->- 2x Ethernet RJ45 - one for USRP X310 & one for the USRP X440 control connection
->- 1x SFP+ - for the data connection to the X440
-* 1 **USRP X440**
-* 1 **USRP** that covers the frequency range of interest. (e.g., USRP X310 with an UBX daughtercards) 
-* 1 **SMA-M to SMA-M cable** with the length of your chouce.
-* 4 **SMA-M to SMA-M  cables**. These need to be the same length for better phase alignment. We used 2 meter long cables. 
-* 4 **MMPX to SMA cables**. These need to be the same length. We used a 763576-0R152 (0.152cm) cable in the setup. 
-* 1 **four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+).
+
+### Computer
+* **1 Computer** with GNU Radio & UHD installed  
+Interfaces used:  
+  * **2× Ethernet RJ45** – one for USRP X310 and one for the USRP X440 control connection  
+  * **1× SFP+ fiber** – for the data connection to the X440  
+
+The setup was tested on the following desktop configuration:
+* **Processor:** Intel® Core™ i7-3770 CPU @ 3.40 GHz  
+* **Network Interface Card:** Intel® Ethernet Converged Network Adapter X520-DA2 (PCIe)  
+  * **Speed:** Dual-port 10 Gigabit Ethernet (10GbE)  
+* **Memory:** 16 GB DDR3 RAM (PC3-12800U)  
+* **Motherboard/Chassis Identifier:** Dell Part Number 00F82W  
+* **Onboard Ethernet:** 1 Gigabit Ethernet (1GbE)  
+
+---
+
+### Other Hardware
+* **1 USRP X440**  
+* **1 USRP** that covers the frequency range of interest (e.g., USRP X310 with UBX daughtercards)  
+* **1 SMA-M to SMA-M cable** (length of your choice)  
+* **4 SMA-M to SMA-M cables** – same length for better phase alignment (we used 2-meter cables)  
+* **4 MMPX to SMA cables** – same length (we used 763576-0R152, 0.152 cm)  
+* **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+)  
 * 4 **VERT400 antennas** (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
 * A **linear array fixture** with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
 * (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup. 
