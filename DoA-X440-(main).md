@@ -180,6 +180,8 @@ deactivate
 gnuradio-companion
 ```
 
+<img width="1759" alt="grafik" src="https://github.com/user-attachments/assets/d36f05f1-346b-4cca-bdd9-99669422a3a3" />
+
 ## Hardware that you will need to complete the Demo
 
 ### Computer
@@ -315,7 +317,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 7. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
 8. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph input_variables by providing with the same parameters as in the steps before. Make sure that the RelativePhaseOffsets & AntennaCalibration files are available. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
 9. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
-<img width="676" height="400" alt="Interpretation of the direction compared to the compass" src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886" />
+<img width="676" alt="Interpretation of the direction compared to the compass" src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886" />
 <br/>
 Figure 1: Interpretation of the direction compared to the compass 
 <br/>
@@ -346,7 +348,7 @@ File 3 is a Python script for controlling the servos via serial communication. T
 
 This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure 3. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
 <br/>
-<img width="994" height="511" alt="grafik" src="https://github.com/user-attachments/assets/21af3e63-4fdd-4ce6-ba96-f2000f5777a1" />
+<img width="994" alt="grafik" src="https://github.com/user-attachments/assets/21af3e63-4fdd-4ce6-ba96-f2000f5777a1" />
 <br/>
 Figure 3: Serial Connection
 <br/>
