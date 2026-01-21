@@ -15,6 +15,54 @@ This guide provides detailed instructions for evaluating the phase synchronizati
 Designed as a high-performance successor to earlier X Series radios, the X440 supports high-precision phase-coherent operations across multiple channels, with only minor, consistent relative phase offsets. It integrates two 4-channel daughterboards covering a frequency range from 30 MHz to 4 GHz with 1.6 GHz bandwidth, making it ideal for modern wireless communication systems.
 In the following sections, we outline a straightforward method to assess the accuracy of the achieved phase synchronization and present a practical application that highlights the critical role of precise phase alignment in advanced wireless technologies.
 
+# Hardware
+
+### Computer
+* **1 Computer** with GNU Radio & UHD installed  
+Interfaces used:  
+  * **2× Ethernet RJ45** – one for USRP X310 and one for the USRP X440 control connection  
+  * **1× SFP+ fiber** – for the data connection to the X440  
+
+The setup was tested on the following desktop configuration:
+* **Processor:** Intel® Core™ i7-3770 CPU @ 3.40 GHz  
+* **Network Interface Card:** Intel® Ethernet Converged Network Adapter X520-DA2 (PCIe)  
+  * **Speed:** Dual-port 10 Gigabit Ethernet (10GbE)  
+* **Memory:** 16 GB DDR3 RAM (PC3-12800U)  
+* **Motherboard/Chassis Identifier:** Dell Part Number 00F82W  
+* **Onboard Ethernet:** 1 Gigabit Ethernet (1GbE)  
+
+### Periphery
+* **Keyboard**
+* **Mouse**
+* **Monitor**
+* **HDMI** or Similar cable for the Monitor
+* 2 x **IEC C13 power connector**
+---
+
+### Other Hardware
+* **1 USRP X440**
+    * **IEC C13 power connector**
+    * **SFP+ DAC** Cable
+    * **Cat6/Cat6a** Cable
+* **1 USRP** that covers the frequency range of interest (e.g., USRP X310 with UBX daughtercards)  
+    * **IEC C13 power connector** + **Power Supply, 12V (USRP X300/X310)** 
+    * **Cat6/Cat6a** Cable
+* **1 SMA-M to SMA-M cable** (length of your choice)  
+* **4 SMA-M to SMA-M cables** – same length for better phase alignment (we used 2-meter cables)  
+* **4 MMPX to SMA cables** – same length (we used 763576-0R152, 0.152 cm)  
+* **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+)  
+* 4 **VERT400 antennas** (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
+* A **linear array fixture** with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
+* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup. 
+
+### For using the actuator you will also need:
+* **BBC Micro:Bit** 
+* [Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)
+> Alternatively, you may use another platform to control the servo motors.
+* A **webcam** that can be connected to the PC via USB
+* **USB cable** Type‑A plug to USB Micro‑B plug
+---
+
 # Software
 Below are the tested versions of the code and the associated dependencies.
 ### Basic Dependencies
@@ -181,41 +229,6 @@ gnuradio-companion
 ```
 
 <img width="1759" alt="grafik" src="https://github.com/user-attachments/assets/d36f05f1-346b-4cca-bdd9-99669422a3a3" />
-
-## Hardware that you will need to complete the Demo
-
-### Computer
-* **1 Computer** with GNU Radio & UHD installed  
-Interfaces used:  
-  * **2× Ethernet RJ45** – one for USRP X310 and one for the USRP X440 control connection  
-  * **1× SFP+ fiber** – for the data connection to the X440  
-
-The setup was tested on the following desktop configuration:
-* **Processor:** Intel® Core™ i7-3770 CPU @ 3.40 GHz  
-* **Network Interface Card:** Intel® Ethernet Converged Network Adapter X520-DA2 (PCIe)  
-  * **Speed:** Dual-port 10 Gigabit Ethernet (10GbE)  
-* **Memory:** 16 GB DDR3 RAM (PC3-12800U)  
-* **Motherboard/Chassis Identifier:** Dell Part Number 00F82W  
-* **Onboard Ethernet:** 1 Gigabit Ethernet (1GbE)  
-
----
-
-### Other Hardware
-* **1 USRP X440**  
-* **1 USRP** that covers the frequency range of interest (e.g., USRP X310 with UBX daughtercards)  
-* **1 SMA-M to SMA-M cable** (length of your choice)  
-* **4 SMA-M to SMA-M cables** – same length for better phase alignment (we used 2-meter cables)  
-* **4 MMPX to SMA cables** – same length (we used 763576-0R152, 0.152 cm)  
-* **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+)  
-* 4 **VERT400 antennas** (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
-* A **linear array fixture** with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
-* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup. 
-
-### For using the actuator you will also need:
-* **BBC Micro:Bit** 
-* [Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)
-> Alternatively, you may use another platform to control the servo motors.
-* A **webcam** that can be connected to the PC via USB
 
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
