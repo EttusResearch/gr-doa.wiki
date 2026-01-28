@@ -24,6 +24,8 @@ In the following sections, we outline a straightforward method to assess the acc
      style="height:auto;" />
 
 Figure 1: Four‑Channel Calibration Setup Using Power Splitter for Phase Offset Measurement
+<br/>
+The Calibration Setup (Figure 1) is used to measure the fixed, hardware‑dependent relative phase offsets between the four receive channels of the X440. Even though the X440 is phase‑coherent, each signal path still introduces a small, constant phase shift due to internal RF components and cable differences. By feeding the same reference tone into all channels through a power splitter, these offsets can be accurately measured and later compensated.
 
 ### 2. Demo setup
 
@@ -32,6 +34,8 @@ Figure 1: Four‑Channel Calibration Setup Using Power Splitter for Phase Offset
      style="max-width:100%; height:auto;" />
 
 Figure 2: Linear Antenna Array Configuration for DoA Demonstration with the X440
+<br/>
+The Demo Setup (Figure 2) shows the actual antenna array configuration used for direction‑of‑arrival (DoA) experiments. After calibration, the X440 receives signals from four spatially separated antennas whose outputs are now phase‑aligned. This enables algorithms such as MUSIC or RootMUSIC to reliably estimate the angle of arrival of a transmitter. Without the initial calibration, the array response would be distorted, leading to incorrect angle estimates.
 
 # Hardware
 ### Computer
@@ -41,7 +45,7 @@ Interfaces used:
   * **1× SFP+ fiber** – for the data connection to the X440  
 
 The setup was tested on the following desktop configuration:
-* **Processor:*
+* **Processor:**
 * Intel® Core™ i7-3770 CPU @ 3.40 GHz  
 * **Network Interface Card:** Intel® Ethernet Converged Network Adapter X520-DA2 (PCIe)  
   * **Speed:** Dual-port 10 Gigabit Ethernet (10GbE)  
@@ -313,6 +317,7 @@ After sourcing setup.env, it uses the locally installed version of GNU Radio.
      width="100%"
      style="height:auto;" />
 
+Figure 3: Workflow diagram showing the required programs and the order in which they must be executed.
 
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
@@ -332,7 +337,7 @@ To fully leverage this capability in phase-sensitive applications such as beamfo
      src="https://github.com/user-attachments/assets/f5034ba5-c905-4ad1-9928-6d671b63593d"
      width="100%"
      style="height:auto;" />
-
+Figure 4: Overview of the calibration setup deployed
 
 ### Then
 1. Connect the USRP X310 TX/RX channel to the input port of the power splitter using an SMA cable.  
@@ -368,7 +373,7 @@ Next, adjust the following parameters in the `input_variables` block to match yo
 
 <img width="960" height="504" alt="grafik" src="https://github.com/user-attachments/assets/3cae75fc-f3b3-4c7e-86c2-35f19a4885a5" />
 <br/>
-Figure 1: Running the programms in multiple consoles 
+Figure 5: Running the programms in multiple consoles 
 <br/>
 <br/>
 
@@ -378,7 +383,7 @@ Figure 1: Running the programms in multiple consoles
 
 <img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
 <br/>
-Figure 2: view_op_with_corrected_phase_offsets.grc
+Figure 6: view_op_with_corrected_phase_offsets.grc
 <br/>
 
 The relative phase offsets between antenna ports are now estimated and stored for use in an applicaiton for the X440. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action. 
@@ -425,26 +430,22 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 
 
 <p align="center">
-  <img 
+  <img
     alt="Antenna Array relation to the senderantenna"
     src="https://github.com/user-attachments/assets/578b3ce9-e429-436e-af00-d6e2246d8717"
-    width="50%"
-
-<br/>
-<p align="center>
-Figure X: Antenna Array setup that was used for testing
-<br/>
+    width="50%">
+  <br>
+  Figure 7: Antenna Array setup that was used for testing
+</p>
 
 <p align="center">
-  <img 
+  <img
     alt="Interpretation of the direction compared to the compass"
     src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886"
-    width="100%"
-<br/>
-Figure X: Interpretation of the direction compared to the compass 
-<br/>
-
-
+    width="100%">
+  <br>
+  Figure 8: Interpretation of the direction compared to the compass
+</p>
 
 ## Actuator-control
 The actuator is an additional hardware component included in the gr-doa oot module. This robotic arm platform receives information about the transmitter through a serial USB connection, allowing it to track and follow the transmitter's location.
@@ -477,7 +478,7 @@ This setup enables you to control the robot arm actuators using the Micro:bit an
      width="100%"
      style="height:auto;" />
 <br/>
-Figure X: Serial connection in GNU Radio
+Figure 9: Serial connection in GNU Radio
 <br/>
 
 
@@ -486,7 +487,7 @@ Figure X: Serial connection in GNU Radio
      src="https://github.com/user-attachments/assets/6a5856e5-799e-479f-9e09-17391459157b"
      width="100%"
      style="height:auto;" />
-Figure X: Actuator with camera
+Figure 10: Actuator with camera
 
 
 To further enhance the functionality, you can run the [video_overlay_streamer.py](https://github.com/EttusResearch/gr-doa/blob/main/python/doa/video_overlay_streamer.py) script, found in the `python/doa directory`, in a separate terminal window. This allows you to attach a camera to the actuator, enabling the camera to physically follow the transmitter as the robotic arm moves. By integrating a visual perspective, you gain real-time visual tracking of the transmitter, providing a comprehensive view of the environment.
