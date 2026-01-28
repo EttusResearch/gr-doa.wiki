@@ -15,8 +15,16 @@ This guide provides detailed instructions for evaluating the phase synchronizati
 Designed as a high-performance successor to earlier X Series radios, the X440 supports high-precision phase-coherent operations across multiple channels, with only minor, consistent relative phase offsets. It integrates two 4-channel daughterboards covering a frequency range from 30 MHz to 4 GHz with 1.6 GHz bandwidth, making it ideal for modern wireless communication systems.
 In the following sections, we outline a straightforward method to assess the accuracy of the achieved phase synchronization and present a practical application that highlights the critical role of precise phase alignment in advanced wireless technologies.
 
-# Hardware
+## Generally we run two configurations:
+### 1. Calibration Setup
+<img width="1220" height="864" alt="Four-way-Splitter drawio" src="https://github.com/user-attachments/assets/1eb25558-9879-41b6-8148-169262d00e38" />
+Figure 1: Four‑Channel Calibration Setup Using Power Splitter for Phase Offset Measurement
 
+### 2. Demo setup
+<img width="1220" height="1034" alt="Fertig_Antennen drawio" src="https://github.com/user-attachments/assets/2e992a64-a263-42ff-8597-c196fb4953dc" />
+Figure 2: Linear Antenna Array Configuration for DoA Demonstration with the X440
+
+# Hardware
 ### Computer
 * **1 Computer** with GNU Radio & UHD installed  
 Interfaces used:  
@@ -24,7 +32,8 @@ Interfaces used:
   * **1× SFP+ fiber** – for the data connection to the X440  
 
 The setup was tested on the following desktop configuration:
-* **Processor:** Intel® Core™ i7-3770 CPU @ 3.40 GHz  
+* **Processor:*
+* Intel® Core™ i7-3770 CPU @ 3.40 GHz  
 * **Network Interface Card:** Intel® Ethernet Converged Network Adapter X520-DA2 (PCIe)  
   * **Speed:** Dual-port 10 Gigabit Ethernet (10GbE)  
 * **Memory:** 16 GB DDR3 RAM (PC3-12800U)  
@@ -102,60 +111,97 @@ This section provides a quick and straightforward method to install the gr-doa O
 ## Long Installation
 This part explains how to install GNU Radio, UHD, and the gr-doa module using a local installation prefix instead of a system-wide setup. The main advantage of this approach is that it allows you to run multiple versions of these tools side by side without interfering with each other.
 ### 🛠️ General Setup
+**System update**
 ```bash
 sudo apt update
 ``` 
+
 Install the GNU Radio &amp; UHD dependencies depending on the Linux version as
 shown in the link:
 [Installation Guide GNU Radio + UHD](https://kb.ettus.com/Building_and_Installing_the_USRP_Open-Source_Toolchain_(UHD_and_GNU_Radio)_on_Linux)
 
-Create a new folder on your Linux machine & go into the newly created directory. 
+**Create a working directory tree**
 ```bash
 mkdir -p ~/workarea/
 mkdir -p ~/workarea/installs
 cd workarea
 ```
-### Installation UHD with prefix:
+This creates a clean and isolated workspace
+* ~/workarea --> source code of UHD, GNU Radio and gr-doa
+* ~/workarea/installs --> local installation prefix 
+
+### Installing UHD (local prefix):
+**Clone UHD and configure build directory**
 ``` bash
 git clone --recursive https://github.com/EttusResearch/uhd
 cd ~/workarea/uhd/
 cd host
 mkdir build
 cd build
+```
+Clones all the UHD repository including all required submodules.
+
+**Configure, compile, and install UHD**
+``` bash
 cmake -DCMAKE_INSTALL_PREFIX=~/workarea/installs ../
 make -j$(nproc)
 make test
 make install
 ```
+* cmake: Configures UHD using the custom installation prefix.
+* make -j$(nproc): Compiles UHD using all CPU cores.
+* make test: Runs UHD’s integrated test suite.
+* make install: Installs UHD into ~/workarea/installs (not system‑wide).
+
 
 ### Configuring USB for UHD:
+**USB Permission Setup for UHD**
 ``` bash 
 cd ~/workarea/uhd/host/utils
 sudo cp uhd-usrp.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
+Installs udev rules so non‑root users can access USRP devices via USB.
+Reloads system device rules so the changes take effect immediately.
 
-### Installation GNU Radio with prefix:
+### Installing GNU Radio (local prefix):
+**Installing GNU Radio (local prefix)**
 ``` bash
 sudo apt install libspdlog-dev pybind11-dev libvolk-dev libsndfile1-dev
+```
+Installs development packages needed by GNU Radio
+
+**Clone and prepare GNU Radio**
+``` bash
 cd ~/workarea/
 git clone --recursive https://github.com/gnuradio/gnuradio
 cd ~/workarea/gnuradio
 mkdir build
 cd build
+```
+Fetches the latest GNU Radio source including all submodules and prepares a dedicated build directory.
+
+**Configure, build, and install GNU Radio**
+``` bash
 cmake -DCMAKE_INSTALL_PREFIX=~/workarea/installs -DUHD_DIR=~/workarea/installs/lib/cmake/uhd/ -DUHD_INCLUDE_DIRS=~/workarea/installs/include -DUHD_LIBRARIES=~/workarea/installs/lib/libuhd.so ../
 make -j$(nproc)
 make test
 make install
 ``` 
-### Create an Environment Setup File
+This configuration links GNU Radio to the locally installed version of UHD, not the system one.
+Then GNU Radio is compiled, tested, and installed into the same prefix folder.
+
+### Create Environment Setup File
+**Create the environment file**
 ``` bash 
 cd ~/workarea/installs
 touch setup.env
 nano setup.env
 ```
-### Write the environment variables to the file
+Creates a file (setup.env) that will automatically configure all environment variables needed to use the local installation of UHD, GNU Radio, and gr‑doa.
+
+### Write environment variables
 ``` bash
 LOCALPREFIX=~/workarea/installs
 export PATH=$LOCALPREFIX/bin:$PATH
@@ -167,13 +213,19 @@ export PKG_CONFIG_PATH=$LOCALPREFIX/lib/pkgconfig:$PKG_CONFIG_PATH
 export UHD_RFNOC_DIR=$LOCALPREFIX/share/uhd/rfnoc/
 export UHD_IMAGES_DIR=$LOCALPREFIX/share/uhd/images
 ```
-### You have to source the setup.env file everytime you want to use this full configuration. 
+This environment file ensures your shell uses the local versions of UHD & GNU Radio rather than the system’s default versions.
+After sourcing setup.env, your terminal session is wired to the custom installation.
+
+### Activate the environment
 ```bash
 source setup.env
 ```
-### Setup for gr-doa OOT Module with Python Virtual Environment
-``` bash
+Loads all variables from setup.env into your shell.
+Must be run **every time** before using locally installed USRP tools.
 
+
+### gr-doa OOT Module Setup
+``` bash
 # Install system dependencies
 sudo apt update
 sudo apt install -y \
@@ -182,13 +234,22 @@ sudo apt install -y \
     octave \
     python3-scipy
 ```
-# Clone the Project and Set Up the Python Virtual Environment
+Installs required system dependencies for:
+* C++ matrix computations (Armadillo)
+* Optional QA testing (Octave)
+* Python scientific stack (SciPy)
+* Python virtual environments
+
+# Clone gr-doa and set up Python venv
+**Clone repository**
 ``` bash
-# Clone the repository
 cd ~/workarea
 git clone https://github.com/EttusResearch/gr-doa.git
 cd gr-doa
-
+```
+Downloads the gr‑doa OOT module into your workspace.
+**Create and activate virtual environment**
+``` bash
 # Create and activate the virtual environment
 python3 -m venv venv
 source venv/bin/activate
@@ -197,7 +258,9 @@ source venv/bin/activate
 pip install --upgrade pip
 pip install "numpy<2" scipy oct2py pyserial
 ```
+
 ### Build and Install gr-doa
+**Configure and build**
 ``` bash
 # Create build directory
 mkdir build
@@ -215,7 +278,12 @@ make -j$(nproc)
 make test
 make install
 ```
-### Managing the Virtual Environment
+* Points CMake to your local GNU Radio installation
+* Ensures it uses Python from your virtual environment
+* Injects NumPy header paths
+* Compiles, tests, and installs the gr‑doa module into your local prefix
+
+### Virtual Environment Management
 ``` bash
 # To activate:
 source ~/workarea/gr-doa/venv/bin/activate
@@ -223,10 +291,13 @@ source ~/workarea/gr-doa/venv/bin/activate
 # To deactivate:
 deactivate
 ```
-# Run GNU Radio
+How to manually activate or exit the virtual environment used by gr‑doa at any time.
+# Launch GNU Radio Companion
 ``` bash
 gnuradio-companion
 ```
+Starts the GNU Radio graphical interface.
+After sourcing setup.env, it uses the locally installed version of GNU Radio.
 
 <img width="1759" alt="grafik" src="https://github.com/user-attachments/assets/d36f05f1-346b-4cca-bdd9-99669422a3a3" />
 
