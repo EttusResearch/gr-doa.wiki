@@ -17,11 +17,20 @@ In the following sections, we outline a straightforward method to assess the acc
 
 ## Generally we run two configurations:
 ### 1. Calibration Setup
-<img width="1220" height="864" alt="Four-way-Splitter drawio" src="https://github.com/user-attachments/assets/1eb25558-9879-41b6-8148-169262d00e38" />
+
+<img alt="Four-way-Splitter drawio"
+     src="https://github.com/user-attachments/assets/1eb25558-9879-41b6-8148-169262d00e38"
+     width="100%"
+     style="height:auto;" />
+
 Figure 1: Four‑Channel Calibration Setup Using Power Splitter for Phase Offset Measurement
 
 ### 2. Demo setup
-<img width="1220" height="1034" alt="Fertig_Antennen drawio" src="https://github.com/user-attachments/assets/2e992a64-a263-42ff-8597-c196fb4953dc" />
+
+<img width="1220" alt="Fertig_Antennen drawio" 
+     src="https://github.com/user-attachments/assets/2e992a64-a263-42ff-8597-c196fb4953dc" 
+     style="max-width:100%; height:auto;" />
+
 Figure 2: Linear Antenna Array Configuration for DoA Demonstration with the X440
 
 # Hardware
