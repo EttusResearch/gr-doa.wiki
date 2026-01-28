@@ -308,7 +308,11 @@ gnuradio-companion
 Starts the GNU Radio graphical interface.
 After sourcing setup.env, it uses the locally installed version of GNU Radio.
 
-<img width="1759" alt="grafik" src="https://github.com/user-attachments/assets/d36f05f1-346b-4cca-bdd9-99669422a3a3" />
+<img alt="Process of running the programs"
+     src="https://github.com/user-attachments/assets/d36f05f1-346b-4cca-bdd9-99669422a3a3"
+     width="100%"
+     style="height:auto;" />
+
 
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
@@ -323,6 +327,12 @@ To fully leverage this capability in phase-sensitive applications such as beamfo
 * **4 MMPX to SMA cables** (same length, e.g., 763576-0R152, 0.152 cm).  
 * **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+).  
 * *(Optional)* A filter for your frequency range to prevent aliasing (e.g., VLFG-400+).  
+
+<img alt="Calibration Overview"
+     src="https://github.com/user-attachments/assets/f5034ba5-c905-4ad1-9928-6d671b63593d"
+     width="100%"
+     style="height:auto;" />
+
 
 ### Then
 1. Connect the USRP X310 TX/RX channel to the input port of the power splitter using an SMA cable.  
@@ -410,10 +420,30 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 7. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
 8. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph input_variables by providing with the same parameters as in the steps before. Make sure that the RelativePhaseOffsets & AntennaCalibration files are available. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
 9. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
-<img width="676" alt="Interpretation of the direction compared to the compass" src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886" />
+
+
+
+
+<p align="center">
+  <img 
+    alt="Antenna Array relation to the senderantenna"
+    src="https://github.com/user-attachments/assets/578b3ce9-e429-436e-af00-d6e2246d8717"
+    width="50%"
+
 <br/>
-Figure 1: Interpretation of the direction compared to the compass 
+<p align="center>
+Figure X: Antenna Array setup that was used for testing
 <br/>
+
+<p align="center">
+  <img 
+    alt="Interpretation of the direction compared to the compass"
+    src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886"
+    width="100%"
+<br/>
+Figure X: Interpretation of the direction compared to the compass 
+<br/>
+
 
 
 ## Actuator-control
@@ -441,10 +471,23 @@ File 3 is a Python script for controlling the servos via serial communication. T
 
 This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure 3. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
 <br/>
-<img width="994" alt="grafik" src="https://github.com/user-attachments/assets/21af3e63-4fdd-4ce6-ba96-f2000f5777a1" />
+
+<img alt="Serial connection in GNU Radio"
+     src="https://github.com/user-attachments/assets/21af3e63-4fdd-4ce6-ba96-f2000f5777a1"
+     width="100%"
+     style="height:auto;" />
 <br/>
-Figure 3: Serial Connection
+Figure X: Serial connection in GNU Radio
 <br/>
+
+
+
+<img alt="Actuator with camera"
+     src="https://github.com/user-attachments/assets/6a5856e5-799e-479f-9e09-17391459157b"
+     width="100%"
+     style="height:auto;" />
+Figure X: Actuator with camera
+
 
 To further enhance the functionality, you can run the [video_overlay_streamer.py](https://github.com/EttusResearch/gr-doa/blob/main/python/doa/video_overlay_streamer.py) script, found in the `python/doa directory`, in a separate terminal window. This allows you to attach a camera to the actuator, enabling the camera to physically follow the transmitter as the robotic arm moves. By integrating a visual perspective, you gain real-time visual tracking of the transmitter, providing a comprehensive view of the environment.
 ## Conclusion
