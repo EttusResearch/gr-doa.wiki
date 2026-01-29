@@ -119,16 +119,92 @@ Below are the tested versions of the code and the associated dependencies.
 # Installation Guide for GNU Radio, UHD & the gr‐doa OOT Module
 This section provides a quick and straightforward method to install the gr-doa Out-Of-Tree (OOT) module system-wide. It is ideal for users who want to get started immediately without managing multiple versions or custom environments. By following these steps, you will have the module compiled and integrated with GNU Radio using the default system paths.
 ## Short Installation
+### Install All Required Dependencies
+```bash
+sudo apt update
+sudo apt-get -y install python3-serial python3-venv libarmadillo-dev octave python3-scipy python3-pip \
+libspdlog-dev libsndfile1-dev libthrift-dev pybind11-dev libvolk-dev autoconf automake build-essential \
+ccache cmake cpufrequtils doxygen ethtool fort77 g++ gir1.2-gtk-3.0 git gobject-introspection gpsd \
+gpsd-clients inetutils-tools libasound2-dev libboost-all-dev libcomedi-dev libcppunit-dev libfftw3-bin \
+libfftw3-dev libfftw3-doc libfontconfig1-dev libgmp-dev libgps-dev libgsl-dev liblog4cpp5-dev \
+libncurses6 libncurses-dev libpulse-dev libqt5opengl5-dev libqwt-qt5-dev libsdl1.2-dev libtool \
+libudev-dev libusb-1.0-0 libusb-1.0-0-dev libusb-dev libxi-dev libxrender-dev libzmq3-dev libzmq5 \
+ncurses-bin python3-cheetah python3-click python3-click-plugins python3-click-threading python3-dev \
+python3-docutils python3-gi python3-gi-cairo python3-gps python3-lxml python3-mako python3-numpy \
+python3-opengl python3-pyqt5 python3-requests python3-scipy python3-setuptools python3-six \
+python3-sphinx python3-yaml python3-zmq python3-ruamel.yaml swig wget python3-pygccxml libjs-mathjax \
+python3-pyqtgraph xvfb
+``` 
+### Create a Working Directory
+```bash
+cd $HOME
+mkdir workarea
+cd workarea
+```
 
-    git clone https://github.com/EttusResearch/gr-doa
-    cd gr-doa
-    mkdir build
-    cd build
-    cmake ..
-    make
-    make test
-    sudo make install
-    sudo ldconfig
+### Install UHD
+**Clone UHD**
+```bash
+git clone https://github.com/EttusResearch/uhd
+cd uhd
+```
+**Configure & Build UHD**
+```bash
+cd host
+mkdir build
+cd build
+
+cmake ..
+make -j8
+make test
+sudo make install
+sudo ldconfig
+```
+**Update Library Path**
+```bash
+export LD_LIBRARY_PATH=/usr/local/lib
+```
+**Download UHD Firmware & FPGA Images**
+```bash
+sudo uhd_images_downloader
+```
+### Install GNU Radio
+**Clone GNU Radio**
+```bash
+cd $HOME/workarea
+git clone --recursive https://github.com/gnuradio/gnuradio
+```
+**Build GNU Radio**
+```bash
+cd gnuradio
+mkdir build
+cd build
+
+cmake ../
+make -j8
+make test
+sudo make install
+sudo ldconfig
+```
+**Verify GNU Radio**
+```bash
+gnuradio-companion
+```
+### Install the gr‑doa OOT Module
+```bash
+cd $HOME/workarea
+git clone https://github.com/EttusResearch/gr-doa
+cd gr-doa
+
+mkdir build
+cd build
+
+cmake ..
+make
+make test
+sudo make install
+sudo ldconfig
+```
 
 ## Long Installation
 This part explains how to install GNU Radio, UHD, and the gr-doa module using a local installation prefix instead of a system-wide setup. The main advantage of this approach is that it allows you to run multiple versions of these tools side by side without interfering with each other.
