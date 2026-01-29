@@ -63,16 +63,16 @@ The setup was tested on the following desktop configuration:
 ### Other Hardware
 * **1 [USRP X440](https://www.ettus.com/all-products/usrp-x440/)**
     * **IEC C13 power connector**
-    * **SFP+ DAC** Cable
-    * **Cat6/Cat6a** Cable
+    * **SFP+ DAC** Cable [784076-01](https://www.ni.com/en-gb/shop/category/cables.html?productId=232411)
+    * **Cat6/Cat6a** Ethernet Cable
 * **1 USRP** that covers the frequency range of interest (e.g., [USRP X310](https://www.ni.com/en-gb/shop/model/usrp-2944.html?srsltid=AfmBOopD_r8kqrESphfUseDNKHGHSdpRKUIu4E-m1A5QxWpTsb8-Hpo2) ( with UBX daughtercards)  
     * **IEC C13 power connector** + **Power Supply, 12V (USRP X300/X310)** 
-    * **Cat6/Cat6a** Cable
+    * **Cat6/Cat6a** Ethernet Cable
 * 1 **SMA‑M to SMA‑M cable** — we used a 5 m SMA cable for easier placement of the transmitter antenna [SMA-SMA](https://www.mauritz.de/en/cable-assemblies/aircell-5/sma-male-sma-male/aircell-5-coaxial-cable-assemblies-sma-male-sma-male-5m?srsltid=AfmBOorUzCXfHSzjXIA66K1wUXpzokioV5zuUP6EJDWEJNNfRKDUcyHa)
 * **4 SMA-M to SMA-M cables** – same length for better phase alignment we used ([783470-01](https://www.ni.com/en-gb/shop/category/cables.html?productId=118187), 2 m)  
-* **4 MMPX to SMA cables** – same length (we used 763576-0R152, 0.152 cm)  
+* **4 MMPX to SMA cables** – same length [MMPX-SMA](https://www.mouser.de/ProductDetail/HUBER%2bSUHNER/MF86-11MMPX-11SMA-152mm?qs=Cv1v43EOJprWBJDb0Te%2FSQ%3D%3D)
 * **1 [four-way power splitter](https://www.minicircuits.com/WebStore/dashboard.html?model=ZFRSC-4-842-S%2B&srsltid=AfmBOooS3_Lu_7jVHpr9e7fFdGyr3IMKG4-T3uaiFyuWWtc10oxXNrpw)** (e.g., Mini-Circuits ZFRSC-4-842+)  
-* 5 antennas: either **[VERT400](https://www.ettus.com/all-products/vert400/)** (446 MHz) or [VERT2450](https://www.ettus.com/all-products/vert2450/) (2.4 GHz), depending on the target frequency band
+* 5 antennas: either **[VERT400](https://www.ettus.com/all-products/vert400/)** (446 MHz) or **[VERT2450](https://www.ettus.com/all-products/vert2450/)** (2.4 GHz), depending on the target frequency band
     * The better results where achived with the 2.4 GHz antennas
 * A **linear array fixture** with adjustable antenna element spacing, equipped with four equal-length SMA‑M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.  
     * For **446 MHz**, the wavelength is approximately 67.2 cm, giving a recommended λ/2 spacing of **33.6 cm**.  
@@ -87,11 +87,11 @@ The setup was tested on the following desktop configuration:
 Figure X: Antenna array fixure for the 2.4 GHz Signal
 
 ### For using the actuator you will also need:
-* **BBC Micro:Bit** 
+* **[BBC Micro:Bit](https://microbit.org/buy/bbc-microbit-single/)** 
 * **[Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)**
 > Alternatively, you may use another platform to control the servo motors.
-* A **Webcam** that can be connected to the PC via USB (eg. Logitech C920)
-* **USB cable** Type‑A plug to USB Micro‑B plug
+* A **Webcam** that can be connected to the PC via USB (e.g. **[Logitech C920](https://www.logitech.com/de-de/shop/p/c920-pro-hd-webcam)**)
+* **[USB cable](https://www.amazon.com/Amazon-Basics-Charging-Transfer-Gold-Plated/dp/B0719H12WD/ref=sr_1_1_ffob_sspa?dib=eyJ2IjoiMSJ9.u4AXSz8Sz0EpwsD8eIKg2WmCYoc452m-MPUWcNXlGuHZggIFmOHHbkwtzmQab5OIl7sgI_g8xDOwIROexjqfsUoXhte4i5rX9tzxSNBfJY_pBVMhTveiWolIvkj8t1GHBEewwUH2LBKujmtporg0VOYLBldCgjC0OitVC5brDU8gktqZls2tw5ZY-1hMmRALMNsE4Mxfq2xRKdI8gGDW_AwabXCsjXlFwhyxXmELlZc.udXjKk-N833TCBzrFpHj1jwD3UxcxN_usuG9eaXs67k&dib_tag=se&keywords=usb%2Btype%2Ba%2Bto%2Bmicro%2Bb&qid=1769694376&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1)** Type‑A plug to USB Micro‑B plug
 ---
 
 # Software
@@ -371,10 +371,16 @@ Figure 4: Overview of the calibration setup deployed
 To open the file, launch **GNU Radio Companion**, go to **File → Open**, and select the flowgraph.  
 Next, adjust the following parameters in the `input_variables` block to match your specific use case:
 
-  - Parameters used for the PMR446 Band:  
+  - Parameters used for the **PMR446** Band:  
     - _Tone Frequency:_ 5 kHz  
     - _Sample Rate:_ 1 MHz  
     - _Center Frequency:_ 446031250 Hz  
+
+  - Parameters used for the **2.4 GHz** Band:  
+    - _Tone Frequency:_ 5 kHz  
+    - _Sample Rate:_ 1 MHz  
+    - _Center Frequency:_ 2.495 GHz  
+
 
   After setting the parameters, **generate the Python file** for the flowgraph by clicking the **Build (gear icon)** button in the GNU Radio GUI.  
   Once the Python file is created, you can **run the transmitter** by executing the generated Python script in a seperated console. <br>
