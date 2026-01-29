@@ -2,6 +2,7 @@ A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
 
 ## Table of Contents
 - [Introduction](#introduction) 
+- [Hardware](#Hardware)
 - [Software](#Software)
 - [Installation Guide](#installation-guide-for-gnu-radio-uhd--the-grdoa-oot-module)
 - [Relative Phase Offset Estimation and Correction](#relative-phase-offset-estimation-and-correction) 
@@ -11,9 +12,7 @@ A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
 - [References](#references)
 
 # Introduction
-This guide provides detailed instructions for evaluating the phase synchronization capabilities of the X440 USRP by implementing the MUSIC algorithm. The X440 platform delivers advanced synchronization capabilities for multi-channel USRP (Universal Software Radio Peripheral) systems, addressing a critical requirement in applications such as MIMO, beamforming, and direction finding. <br>
-Designed as a high-performance successor to earlier X Series radios, the X440 supports high-precision phase-coherent operations across multiple channels, with only minor, consistent relative phase offsets. It integrates two 4-channel daughterboards covering a frequency range from 30 MHz to 4 GHz with 1.6 GHz bandwidth, making it ideal for modern wireless communication systems.
-In the following sections, we outline a straightforward method to assess the accuracy of the achieved phase synchronization and present a practical application that highlights the critical role of precise phase alignment in advanced wireless technologies.
+This guide provides a hands‑on workflow for evaluating and demonstrating the phase‑synchronization performance of the USRP X440. You will measure the constant relative phase offsets between the four receive channels, compensate them using GNU Radio flowgraphs, and then apply the calibrated system to a real direction‑of‑arrival (DoA) estimation experiment using the MUSIC algorithm. Through this process, you will verify the X440’s ability to maintain phase coherence across channels and observe how accurate phase alignment enables high‑precision array signal processing.
 
 ## Generally we run two configurations:
 ### 1. Calibration Setup
@@ -62,26 +61,36 @@ The setup was tested on the following desktop configuration:
 ---
 
 ### Other Hardware
-* **1 USRP X440**
+* **1 [USRP X440](https://www.ettus.com/all-products/usrp-x440/)**
     * **IEC C13 power connector**
     * **SFP+ DAC** Cable
     * **Cat6/Cat6a** Cable
-* **1 USRP** that covers the frequency range of interest (e.g., USRP X310 with UBX daughtercards)  
+* **1 USRP** that covers the frequency range of interest (e.g., [USRP X310](https://www.ni.com/en-gb/shop/model/usrp-2944.html?srsltid=AfmBOopD_r8kqrESphfUseDNKHGHSdpRKUIu4E-m1A5QxWpTsb8-Hpo2) ( with UBX daughtercards)  
     * **IEC C13 power connector** + **Power Supply, 12V (USRP X300/X310)** 
     * **Cat6/Cat6a** Cable
-* **1 SMA-M to SMA-M cable** (length of your choice)  
-* **4 SMA-M to SMA-M cables** – same length for better phase alignment (we used 2-meter cables)  
+* 1 **SMA‑M to SMA‑M cable** — we used a 5 m SMA cable for easier placement of the transmitter antenna [SMA-SMA](https://www.mauritz.de/en/cable-assemblies/aircell-5/sma-male-sma-male/aircell-5-coaxial-cable-assemblies-sma-male-sma-male-5m?srsltid=AfmBOorUzCXfHSzjXIA66K1wUXpzokioV5zuUP6EJDWEJNNfRKDUcyHa)
+* **4 SMA-M to SMA-M cables** – same length for better phase alignment we used ([783470-01](https://www.ni.com/en-gb/shop/category/cables.html?productId=118187), 2 m)  
 * **4 MMPX to SMA cables** – same length (we used 763576-0R152, 0.152 cm)  
-* **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+)  
-* 4 **VERT400 antennas** (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
-* A **linear array fixture** with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
-* (Optional) A filter dependent on your used frequency to prevent aliasing. We used the VLFG-400+ in our setup. 
+* **1 [four-way power splitter](https://www.minicircuits.com/WebStore/dashboard.html?model=ZFRSC-4-842-S%2B&srsltid=AfmBOooS3_Lu_7jVHpr9e7fFdGyr3IMKG4-T3uaiFyuWWtc10oxXNrpw)** (e.g., Mini-Circuits ZFRSC-4-842+)  
+* 5 antennas: either **[VERT400](https://www.ettus.com/all-products/vert400/)** (446 MHz) or [VERT2450](https://www.ettus.com/all-products/vert2450/) (2.4 GHz), depending on the target frequency band
+    * The better results where achived with the 2.4 GHz antennas
+* A **linear array fixture** with adjustable antenna element spacing, equipped with four equal-length SMA‑M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.  
+    * For **446 MHz**, the wavelength is approximately 67.2 cm, giving a recommended λ/2 spacing of **33.6 cm**.  
+    * For **2.4 GHz**, the wavelength is approximately 12 cm, giving a recommended λ/2 spacing of **6 cm**.
+* (Optional) A band‑appropriate filter to prevent aliasing, depending on the operating frequency:
+    * For 446 MHz: We used the **[VLFG‑400+](https://www.minicircuits.com/WebStore/dashboard.html?model=VLFG-400%2B)** low‑pass filter from Mini‑Circuits.
+    * For 2.4 GHz: We used the **[SLP‑2950+](https://www.minicircuits.com/WebStore/dashboard.html?model=SLP-2950%2B)** low‑pass filter from Mini‑Circuits
+
+<img width="1220" alt="Antenna Array Fixture" 
+     src="https://github.com/user-attachments/assets/641fe5e0-9cfa-4f18-b4ad-7a249766b92b" 
+     style="max-width:100%; height:auto;" />
+Figure X: Antenna array fixure for the 2.4 GHz Signal
 
 ### For using the actuator you will also need:
 * **BBC Micro:Bit** 
-* [Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)
+* **[Waveshare 4-DOF Metal Robot Arm Kit for Micro:bit](https://www.waveshare.com/product/micro-bit-catalog/robot-arm-for-micro-bit.htm)**
 > Alternatively, you may use another platform to control the servo motors.
-* A **webcam** that can be connected to the PC via USB
+* A **Webcam** that can be connected to the PC via USB (eg. Logitech C920)
 * **USB cable** Type‑A plug to USB Micro‑B plug
 ---
 
@@ -324,14 +333,14 @@ To fully leverage this capability in phase-sensitive applications such as beamfo
 
 ### For this step the following items are needed:
 * **1 Computer** with GNU Radio & UHD installed + suitable interfaces (Ethernet)  
-  > You can find the installation guide and dependencies for the OOT module here.  
+  > You can find the installation guide and dependencies for the OOT module [here](#installation-guide-for-gnu-radio-uhd--the-grdoa-oot-module)
 * **1 USRP X440**  
 * **1 USRP** that covers the frequency range of interest (e.g., USRP X310 with UBX daughtercards)  
-* **1 SMA-M to SMA-M cable** to connect the splitter input.  
-* **4 SMA-M to SMA-M cables** (same length, e.g., 2 meters).  
-* **4 MMPX to SMA cables** (same length, e.g., 763576-0R152, 0.152 cm).  
-* **1 four-way power splitter** (e.g., Mini-Circuits ZFRSC-4-842+).  
-* *(Optional)* A filter for your frequency range to prevent aliasing (e.g., VLFG-400+).  
+* **1 SMA-M to SMA-M cable** to connect the splitter input
+* **4 SMA-M to SMA-M cables**
+* **4 MMPX to SMA cables**
+* **1 four-way power splitter**
+* *(Optional)* A filter for your frequency range to prevent aliasing
 
 <img alt="Calibration Overview"
      src="https://github.com/user-attachments/assets/f5034ba5-c905-4ad1-9928-6d671b63593d"
@@ -425,9 +434,6 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 7. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
 8. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array.grc` in `gr-doa/apps`. Configure the flowgraph input_variables by providing with the same parameters as in the steps before. Make sure that the RelativePhaseOffsets & AntennaCalibration files are available. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
 9. Verify that the angle of arrival as shown by the Number Sink. When conducting this experiment with a linear array, note that the visibility region is 0 to 180 degrees.
-
-
-
 
 <p align="center">
   <img
