@@ -201,7 +201,7 @@ cd gr-doa
 python3 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
-pip install pyyaml pyserial
+pip install "numpy<2" scipy oct2py pyserial pyyaml
 ```
 ### Build, Test and install gr-doa
 ```bash
