@@ -514,11 +514,11 @@ The modules that implement MUSIC and Root-MUSIC algorithm utilize the relative p
 The detailed list of steps for MUSIC and Root-MUSIC demonstration using Ettus Research USRP X440, is shown below. 
 In addition to the list of items indicated in the calibration step, we also require: 
 1. 4 x VERT400 (for 446 MHz) antennas or the VERT2450 (for 2.4 GHz) (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
-2. A metallic ground plane for the antennas
-3. A transmitter for a continouous narrow band signal. We used a Baofeng-Bf-88e-Series for the 446 MHz range. 
-4. A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
+2. A transmitter for a continouous narrow band signal. We used a Baofeng-Bf-88e-Series for the 446 MHz range. 
+3. A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
+4. **Optional**: A metallic ground plane for the VERT400 antennas since they are a λ/4 monopole
 
-IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency. Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
+IMPORTANT: It is strongly recommended that the antenna element separation is half-wavelength or lower depending on the tone center-frequency (e.g. 33,6 cm for 446 MHz antennas and 6 cm for 2.4 GHz antennas). Arranging antenna elements at larger distances leads to an aliasing effect and compromises the angle resolution capability of the DoA algorithms. The detailed list of steps for DoA demonstration are as follows: 
 1. Disconnect the four cables currently connected to the splitter.  
 2. Connect the transmitter cable to the single transmitter antenna.  
 3. Connect the remaining four cables to the antenna array, ensuring the correct order:  
