@@ -195,13 +195,25 @@ gnuradio-companion
 cd $HOME/workarea
 git clone https://github.com/EttusResearch/gr-doa
 cd gr-doa
-
+```
+### Create a Virtual Environment
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install pyyaml pyserial
+```
+### Build, Test and install gr-doa
+```bash
 mkdir build
 cd build
+cmake .. -DPYTHON_EXECUTABLE="/home/yogi/workarea/gr-doa/venv/bin/python"
+make -j"$(nproc)"
 
-cmake ..
-make
-make test
+export PYTHONPATH="/usr/local/lib/python3.12/dist-packages:$PYTHONPATH"
+export LD_LIBRARY_PATH="/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH"
+ctest --output-on-failure
+
 sudo make install
 sudo ldconfig
 ```
