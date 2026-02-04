@@ -41,6 +41,7 @@ The Demo Setup (Figure 2) shows the actual antenna array configuration used for 
 * **1 Computer** with GNU Radio & UHD installed  
 Interfaces used:  
   * **2× Ethernet RJ45** – one for USRP X310 and one for the USRP X440 control connection  
+  * **1× SFP+ → RJ45 “10G‑T” transceiver** - for the connection from the X310 for the connection to the RJ45 cable to the host PC
   * **1× SFP+ fiber** – for the data connection to the X440  
 
 The setup was tested on the following desktop configuration:
@@ -84,7 +85,7 @@ The setup was tested on the following desktop configuration:
 <img width="1220" alt="Antenna Array Fixture" 
      src="https://github.com/user-attachments/assets/641fe5e0-9cfa-4f18-b4ad-7a249766b92b" 
      style="max-width:100%; height:auto;" />
-Figure X: Antenna array fixure for the 2.4 GHz Signal
+Figure 3: Antenna array fixure for the 2.4 GHz Signal
 
 ### For using the actuator you will also need:
 * **[BBC Micro:Bit](https://microbit.org/buy/bbc-microbit-single/)** 
@@ -414,7 +415,7 @@ After sourcing setup.env, it uses the locally installed version of GNU Radio.
      width="100%"
      style="height:auto;" />
 
-Figure 3: Workflow diagram showing the required programs and the order in which they must be executed.
+Figure 4: Workflow diagram showing the required programs and the order in which they must be executed.
 
 ## Relative Phase Offset Estimation and Correction
 To fully leverage this capability in phase-sensitive applications such as beamforming or direction-of-arrival (DoA) estimation, the first step is to estimate the constant, repeatable relative phase offsets between the four receive channels. These offsets result from fixed hardware path differences and must be characterized for accurate signal processing. Be aware that this step only needs to be done once for the setup as long as your cables, device or filters don't change. 
@@ -429,12 +430,15 @@ To fully leverage this capability in phase-sensitive applications such as beamfo
 * **4 MMPX to SMA cables**
 * **1 four-way power splitter**
 * *(Optional)* A filter for your frequency range to prevent aliasing
+* **2× Ethernet RJ45**
+* **1× SFP+ → RJ45 “10G‑T” transceiver**
+* **1× SFP+ fiber**
 
 <img alt="Calibration Overview"
      src="https://github.com/user-attachments/assets/f5034ba5-c905-4ad1-9928-6d671b63593d"
      width="100%"
      style="height:auto;" />
-Figure 4: Overview of the calibration setup deployed
+Figure 5: Overview of the calibration setup deployed
 
 ### Then
 1. Connect the USRP X310 TX/RX channel to the input port of the power splitter using an SMA cable.  
@@ -451,7 +455,7 @@ Figure 4: Overview of the calibration setup deployed
    ```bash
    uhd_image_loader --args type=x4xx,addr=127.0.0.1,fpga=X4_200
 8. Connect the USRP X310 to the desktop:
-   * Use an SFP+ fiber cable for 10 Gigabit Ethernet (10GbE) connectivity.
+   * Use an SFP+ fiber cable + adapter for 10 Gigabit Ethernet (10GbE) connectivity.
 
 ### Configure the Transmitter
 * On the host PC connected to the **transmitter**, open the GNU Radio flowgraph:
@@ -476,7 +480,7 @@ Next, adjust the following parameters in the `input_variables` block to match yo
 
 <img width="960" height="504" alt="grafik" src="https://github.com/user-attachments/assets/3cae75fc-f3b3-4c7e-86c2-35f19a4885a5" />
 <br/>
-Figure 5: Running the programms in multiple consoles 
+Figure 6: Running the programms in multiple consoles 
 <br/>
 <br/>
 
@@ -486,7 +490,7 @@ Figure 5: Running the programms in multiple consoles
 
 <img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
 <br/>
-Figure 6: view_op_with_corrected_phase_offsets.grc
+Figure 7: view_op_with_corrected_phase_offsets.grc
 <br/>
 
 The relative phase offsets between antenna ports are now estimated and stored for use in an applicaiton for the X440. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action. 
@@ -509,7 +513,7 @@ The modules that implement MUSIC and Root-MUSIC algorithm utilize the relative p
 
 The detailed list of steps for MUSIC and Root-MUSIC demonstration using Ettus Research USRP X440, is shown below. 
 In addition to the list of items indicated in the calibration step, we also require: 
-1. 4 x VERT400 antennas  (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
+1. 4 x VERT400 (for 446 MHz) antennas or the VERT2450 (for 2.4 GHz) (or other antennas of your choice. The choosen antennas should be isotrophic in the azimuth plane).
 2. A metallic ground plane for the antennas
 3. A transmitter for a continouous narrow band signal. We used a Baofeng-Bf-88e-Series for the 446 MHz range. 
 4. A linear array fixture with adjustable antenna element separation distances, equipped with four equal-length SMA-M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.
@@ -535,7 +539,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
     src="https://github.com/user-attachments/assets/578b3ce9-e429-436e-af00-d6e2246d8717"
     width="50%">
   <br>
-  Figure 7: Antenna Array setup that was used for testing
+  Figure 8: Antenna Array setup that was used for testing
 </p>
 
 <p align="center">
@@ -544,7 +548,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
     src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886"
     width="100%">
   <br>
-  Figure 8: Interpretation of the direction compared to the compass
+  Figure 9: Interpretation of the direction compared to the compass
 </p>
 
 ## Actuator-control
@@ -570,7 +574,7 @@ Open the .hex file in the [Micro:bit MakeCode editor](https://makecode.microbit.
 The servo control functionality uses the [pxt-Servo](https://github.com/waveshare/pxt-Servo) library, which you can explore or adapt to your platform. <br>
 File 3 is a Python script for controlling the servos via serial communication. This is mainly for debugging and testing
 
-This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure 3. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
+This setup enables you to control the robot arm actuators using the Micro:bit and the provided code. To use it, connect the arm to the float output of the flowgraph as shown in Figure 4. Be sure to adapt the serial port settings to match your operating system. Once the flowgraph is initiated, the actuator will begin to move and track the DoA estimation.
 <br/>
 
 <img alt="Serial connection in GNU Radio"
@@ -578,7 +582,7 @@ This setup enables you to control the robot arm actuators using the Micro:bit an
      width="100%"
      style="height:auto;" />
 <br/>
-Figure 9: Serial connection in GNU Radio
+Figure 10: Serial connection in GNU Radio
 <br/>
 
 
@@ -587,7 +591,7 @@ Figure 9: Serial connection in GNU Radio
      src="https://github.com/user-attachments/assets/6a5856e5-799e-479f-9e09-17391459157b"
      width="100%"
      style="height:auto;" />
-Figure 10: Actuator with camera
+Figure 11: Actuator with camera
 
 
 To further enhance the functionality, you can run the [video_overlay_streamer.py](https://github.com/EttusResearch/gr-doa/blob/main/python/doa/video_overlay_streamer.py) script, found in the `python/doa directory`, in a separate terminal window. This allows you to attach a camera to the actuator, enabling the camera to physically follow the transmitter as the robotic arm moves. By integrating a visual perspective, you gain real-time visual tracking of the transmitter, providing a comprehensive view of the environment.
