@@ -41,7 +41,7 @@
  - `run_RootMUSIC_calib_lin_array.grc`: Run this flowgraph to track one target transmitter 
  using Root-MUSIC algorithm with a calibrated uniform linear array. 
 
-## Debugging
+### Debugging
  - `WiFi-Flowgraphs/run_DoA_receiver_WiFi.grc`: Receives WiFi signals using a USRP device and visualizes the received data.
  Mostly for debugging.
  - `WiFi-Flowgraphs/test_detection_WiFi.grc`: Provides a testbench for evaluating power detection and replay blocks with WiFi signals.
