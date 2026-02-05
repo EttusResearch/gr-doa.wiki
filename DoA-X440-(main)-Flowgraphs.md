@@ -3,6 +3,8 @@
  setup of two-target tracking using MUSIC algorithm with an ideal uniform linear array.
  - `run_RootMUSIC_lin_array_simulation.grc`: Execute this flowgraph to see a simulation
  setup of two-target tracking using Root-MUSIC algorithm with an ideal uniform linear array.
+ - `WiFi-Flowgraphs/run_RootMUSIC_lin_array_simulation.grc`: Execute this flowgraph to see a simulation
+ setup of two-target tracking using Root-MUSIC algorithm with an ideal uniform linear array. The difference is, that the not a smallband signal is used but instead a WiFi-Signal with the Signal Replay Bock. 
  - `run_calib_lin_array_simulation.grc`: Execute this flowgraph to see a simulation
  setup involving the calibration of a non-ideal uniform linear array.
  - `run_MUSIC_calib_lin_array_simulation.grc`: Execute this flowgraph to see a simulation
@@ -17,6 +19,8 @@
 
 ### Flowgraphs to Run Experiments with an X440
  - `run_DoA_transmitter.grc`: Run this flowgraph to transmit a tone. 
+ - `WiFi-Flowgraphs/run_DoA_transmitter.grc`: Transmits a predefined WiFi signal using a USRP device. 
+ Useful for generating test signals for receiver flowgraphs.
  - `estimate_constant_phase_offsets_and_save.grc`: The first flowgraph to be run at 
  the host PC in order to store the constant repeatable relative phase offsets in a config file. 
  Refer to the wiki page or the whitepaper for more details on the calibration setup.
@@ -26,6 +30,9 @@
  values post-correction in a config file. 
  - `run_MUSIC_lin_array.grc`: Execute this flowgraph to track one target transmitter 
  using MUSIC algorithm with an uncalibrated uniform linear array.
+ - `WiFi-Flowgraphs/run_MUSIC_lin_array.grc`: Processes real or replayed WiFi signals using the 
+ MUSIC algorithm. Includes all  typical DoA processing stages: power detection, phase correction, 
+ autocorrelation, and angle  estimation.
  - `run_RootMUSIC_lin_array.grc`: Execute this flowgraph to track one target transmitter 
  using Root-MUSIC algorithm with an uncalibrated uniform linear array.
  - `calibrate_lin_array.grc`: Run this flowgraph to calibrate a uniform linear array.
@@ -33,3 +40,8 @@
  using MUSIC algorithm with a calibrated uniform linear array.
  - `run_RootMUSIC_calib_lin_array.grc`: Run this flowgraph to track one target transmitter 
  using Root-MUSIC algorithm with a calibrated uniform linear array. 
+
+## Debugging
+ - `WiFi-Flowgraphs/run_DoA_receiver_WiFi.grc`: Receives WiFi signals using a USRP device and visualizes the received data.
+ Mostly for debugging.
+ - `WiFi-Flowgraphs/test_detection_WiFi.grc`: Provides a testbench for evaluating power detection and replay blocks with WiFi signals.
