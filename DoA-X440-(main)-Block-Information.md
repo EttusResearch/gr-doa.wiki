@@ -54,6 +54,65 @@ This block provides a wrapper around the standard USRP source block with X440-sp
   - Multiplicity: Equal to `sources` parameter
   - Each output represents one synchronized channel
 
+### Signal Replay (C++)
+
+**Block ID:** `doa_signal_replay_cpp`
+
+A C++‑optimized block for high‑performance replay of complex signals from a file.
+
+**Functionality:**  
+Loads and replays a signal from a specified file. Supports continuous looping and optional interpolation to adjust sample spacing during replay.
+
+**Parameters**
+
+- **Filename** (`filename`): Path to the signal file  
+  - Type: File (open)  
+  - Default: *(empty)*  
+
+- **Repeat** (`repeat`): Whether the signal should loop indefinitely  
+  - Type: Boolean  
+  - Default: `True`  
+
+- **Interpolation** (`interpolation`): Interpolation factor applied during replay  
+  - Type: Integer  
+  - Default: `1`  
+  - Range: ≥ 1  
+
+
+**Outputs**
+
+- **out**: Complex samples  
+  - Type: Complex  
+  - Multiplicity: 1  
+
+### Signal Replay
+
+**Block ID:** `doa_signal_replay`
+
+A general-purpose block for replaying complex signals from a stored file.
+
+**Functionality:**  
+Reads and replays signals from disk with optional repetition and interpolation. Functionally similar to the C++ version but implemented in a general (non‑C++) block framework.
+
+**Parameters**
+
+- **Filename** (`filename`): Path to the signal file  
+  - Type: File (open)  
+  - Default: *(empty)*  
+
+- **Repeat** (`repeat`): Enables looping playback  
+  - Type: Boolean  
+  - Default: `True`  
+
+- **Interpolation** (`interpolation`): Factor for replay interpolation  
+  - Type: Integer  
+  - Default: `1`  
+
+**Outputs**
+
+- **out**: Complex stream  
+  - Type: Complex  
+
 ---
 
 ## Calibration Blocks
@@ -271,6 +330,85 @@ Identifies local maxima in input data and converts peak locations to angle estim
 **Outputs**
 - **max**: Peak values
 - **arg-max**: Peak locations (angles)
+
+### Power Detection (C++)
+
+**Block ID:** `doa_power_detection_cpp`
+
+A C++‑optimized block for detecting signal power on input channels using dynamic thresholding.
+
+**Functionality:**  
+Detects signal power on the first input channel and adjusts a dynamic threshold.  
+When power exceeds the threshold, the block captures the signal into an internal buffer.  
+During silence, it replays the captured signal on all output channels.
+
+**Parameters**
+
+- **num_inputs** (`num_inputs`): Number of input/output channels  
+  - Type: Integer  
+  - Default: `2`  
+  - Hidden: Partial  
+
+- **sample_rate** (`sample_rate`): Sample rate in Hz  
+  - Type: Real  
+  - Default: `samp_rate`  
+
+- **buffer_size** (`buffer_size`): Size of capture/playback buffer in samples  
+  - Type: Integer  
+  - Default: `1024`  
+  - Hidden: Partial  
+
+- **threshold_multiplier** (`threshold_multiplier`):  
+  Multiplier for dynamic threshold  
+  *(threshold = lowest_noise_floor × multiplier)*  
+  - Type: Real  
+  - Default: `5.0`  
+  - Hidden: Partial  
+
+**Inputs/Outputs**
+
+- **Input:** Complex streams  
+  - Multiplicity: `num_inputs`  
+
+- **Output:** Complex streams  
+  - Multiplicity: `num_inputs`  
+
+### Power Detection
+
+**Block ID:** `doa_power_detection`
+
+A block for detecting signal power on input channels using a fixed threshold.
+
+**Functionality:**  
+Detects signal power on input channels and captures/replays signals based on a fixed threshold.  
+When power exceeds the threshold, the block captures the incoming samples to a buffer.  
+During silence, the captured signal is replayed on all output channels.
+
+**Parameters**
+
+- **num_inputs** (`num_inputs`): Number of input/output channels  
+  - Type: Integer  
+  - Default: `1`  
+
+- **sample_rate** (`sample_rate`): Sample rate in Hz  
+  - Type: Real  
+  - Default: `samp_rate`  
+
+- **threshold** (`threshold`): Fixed power threshold  
+  - Type: Real  
+  - Default: `1e-6`  
+
+- **buffer_size** (`buffer_size`): Capture/playback buffer size in samples  
+  - Type: Integer  
+  - Default: `1024`  
+
+**Inputs/Outputs**
+
+- **Input:** Complex streams  
+  - Multiplicity: `num_inputs`  
+
+- **Output:** Complex streams  
+  - Multiplicity: `num_inputs`  
 
 ---
 
