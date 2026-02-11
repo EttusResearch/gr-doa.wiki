@@ -117,6 +117,29 @@ Below are the tested versions of the code and the associated dependencies.
 
     Ubuntu 24.04
 
+## Recommended Terminal Emulator for Multi‑Console Workflows
+When working with GNU Radio, UHD, and the DoA demonstration scripts, you will frequently run multiple Python flowgraphs in parallel. To make this process easier, we strongly recommend using Terminator, a terminal emulator designed specifically for managing many consoles at once. If you are familiar with tmux you can use it instead. 
+
+**Install Terminator**
+```bash
+sudo apt install terminator
+``` 
+### Why Terminator?
+Terminator allows you to:
+* Run multiple consoles side by side
+* Split panes horizontally or vertically
+* Easily monitor transmitter, receiver, calibration, and visualization flowgraphs simultaneously
+* Quickly close or reorganize panes during debugging
+### Useful Terminator Controls
+| Action                | Shortcut / Method                               |
+|-----------------------|--------------------------------------------------|
+| Split vertically      | `Ctrl` + `Shift` + `E`                           |
+| Split horizontally    | `Ctrl` + `Shift` + `O`                           |
+| Close the active pane | `Ctrl` + `Shift` + `W`                           |
+| Open a new tab        | `Ctrl` + `Shift` + `T`                           |
+| Switch between panes  | `Ctrl` + `Shift` + Arrow Keys                    |
+| Right‑click menu      | Access layout, profiles, broadcast typing, etc.  |
+
 # Installation Guide for GNU Radio, UHD & the gr‐doa OOT Module
 This section provides a quick and straightforward method to install the gr-doa Out-Of-Tree (OOT) module system-wide. It is ideal for users who want to get started immediately without managing multiple versions or custom environments. By following these steps, you will have the module compiled and integrated with GNU Radio using the default system paths.
 ## Short Installation
