@@ -83,7 +83,7 @@ The setup was tested on the following desktop configuration:
     * For 2.4 GHz: We used the **[SLP‑2950+](https://www.minicircuits.com/WebStore/dashboard.html?model=SLP-2950%2B)** low‑pass filter from Mini‑Circuits
 
 <img width="1220" alt="Antenna Array Fixture" 
-     src="https://github.com/user-attachments/assets/641fe5e0-9cfa-4f18-b4ad-7a249766b92b" 
+     src="https://github.com/user-attachments/assets/fee96776-3170-4809-bfb7-800883aa117e" 
      style="max-width:100%; height:auto;" />
 Figure 3: Antenna array fixure for the 2.4 GHz Signal
 
