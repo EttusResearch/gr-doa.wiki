@@ -232,6 +232,7 @@ pip install "numpy<2" scipy oct2py pyserial pyyaml
 mkdir build
 cd build
 cmake .. -DPYTHON_EXECUTABLE="/home/yogi/workarea/gr-doa/venv/bin/python"
+# Warnings during make are expected and harmless.
 make -j"$(nproc)"
 
 export PYTHONPATH="/usr/local/lib/python3.12/dist-packages:$PYTHONPATH"
@@ -408,6 +409,7 @@ cmake -DPYTHON_EXECUTABLE=$VIRTUAL_ENV/bin/python \
       ../
 
 # Compile, test, and install
+# Warnings during make are expected and harmless.
 make -j$(nproc)
 make test
 make install
