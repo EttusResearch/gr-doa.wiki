@@ -621,6 +621,37 @@ Optional (but recommended depending on the band):
 > * For 2.4 GHz: Mini‑Circuits SLP‑2950+
 With these additions, the full 8‑element array can be used for improved DoA accuracy, narrower beams, and higher robustness in multipath environments. The X440’s coherent architecture ensures that phase synchronization across all eight channels remains consistent as long as cables and RF paths are length‑matched.
 
+### Connecting 8 Antennas to the X440
+When extending the system from 4 to 8 antennas, the cabling process follows the exact same logic—simply continued to all eight receive ports. The X440 provides eight MMPX input ports (A0–B3), which must be connected in sequential order using equal‑length cables to maintain phase coherence.
+**Connecting the MMPX Cables to the X440 (8‑Channel Version)**
+After preparing the eight MMPX‑to‑SMA cables:
+Connect each MMPX connector to the X440’s RX ports from left to right.
+For 8 channels, the mapping is:
+For 8‑channel operation on the X440, continue connecting MMPX cables in order across both RF banks:
+A0 → Ant0,
+A1 → Ant1,
+A2 → Ant2,
+A3 → Ant3,
+B0 → Ant4,
+B1 → Ant5,
+B2 → Ant6,
+B3 → Ant7.
+
+### Connecting the 8 Antennas to the Array Fixture
+Next, connect the SMA ends of the eight cables to the antenna elements in the same sequential order:
+ch0 → Ant0
+ch1 → Ant1
+ch2 → Ant2
+ch3 → Ant3
+ch4 → Ant4
+ch5 → Ant5
+ch6 → Ant6
+ch7 → Ant7
+This preserves the correct spatial indexing of the antenna array, ensuring that MUSIC and RootMUSIC operate with the intended geometry.
+> Tip:
+> The indexing order (left‑to‑right or right‑to‑left) is arbitrary as long as it is consistent across all calibration and DoA flowgraphs. Pick one convention and follow it throughout the workflow.
+
+
 ## Actuator-control
 The actuator is an additional hardware component included in the gr-doa oot module. This robotic arm platform receives information about the transmitter through a serial USB connection, allowing it to track and follow the transmitter's location.
 Required Hardware:
@@ -652,7 +683,7 @@ This setup enables you to control the robot arm actuators using the Micro:bit an
      width="100%"
      style="height:auto;" />
 <br/>
-Figure 10: Serial connection in GNU Radio
+Figure 11: Serial connection in GNU Radio
 <br/>
 
 
@@ -661,7 +692,7 @@ Figure 10: Serial connection in GNU Radio
      src="https://github.com/user-attachments/assets/6a5856e5-799e-479f-9e09-17391459157b"
      width="100%"
      style="height:auto;" />
-Figure 11: Actuator with camera
+Figure 12: Actuator with camera
 
 
 To further enhance the functionality, you can run the [video_overlay_streamer.py](https://github.com/EttusResearch/gr-doa/blob/main/python/doa/video_overlay_streamer.py) script, found in the `python/doa directory`, in a separate terminal window. This allows you to attach a camera to the actuator, enabling the camera to physically follow the transmitter as the robotic arm moves. By integrating a visual perspective, you gain real-time visual tracking of the transmitter, providing a comprehensive view of the environment.
