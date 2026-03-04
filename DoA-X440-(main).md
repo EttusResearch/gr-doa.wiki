@@ -78,7 +78,7 @@ The setup was tested on the following desktop configuration:
 * A **linear array fixture** with adjustable antenna element spacing, equipped with four equal-length SMA‑M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.  
     * For **446 MHz**, the wavelength is approximately 67.2 cm, giving a recommended λ/2 spacing of **33.6 cm**.  
     * For **2.4 GHz**, the wavelength is approximately 12 cm, giving a recommended λ/2 spacing of **6 cm**.
-* (Optional) A band‑appropriate filter to prevent aliasing, depending on the operating frequency:
+* (Optional) 4 band‑appropriate filter to prevent aliasing, depending on the operating frequency:
     * For 446 MHz: We used the **[VLFG‑400+](https://www.minicircuits.com/WebStore/dashboard.html?model=VLFG-400%2B)** low‑pass filter from Mini‑Circuits.
     * For 2.4 GHz: We used the **[SLP‑2950+](https://www.minicircuits.com/WebStore/dashboard.html?model=SLP-2950%2B)** low‑pass filter from Mini‑Circuits
 
