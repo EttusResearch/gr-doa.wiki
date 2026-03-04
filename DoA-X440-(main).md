@@ -576,6 +576,51 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
   Figure 9: Interpretation of the direction compared to the compass
 </p>
 
+## Extending the Array from 4 to 8 Antennas
+The gr‑doa framework and the X440 hardware are not limited to four receive channels. Although the original demonstration focuses on a 4‑element linear array, the system can be seamlessly extended to an 8‑element array, enabling improved spatial resolution and more robust DoA estimation.
+
+### Software Configuration
+To switch from 4 to 8 antennas, simply update the parameter
+NumArrayElements within the Struct variable in each relevant GNU Radio flowgraph.
+
+<p align="center">
+  <img
+    alt="NumArrayAntennas and where to adjust "
+    src="https://github.com/user-attachments/assets/b62be106-68a9-46d1-95bf-0720192e665b"
+    width="50%">
+  <br>
+  Figure 10: Parameter to change for 8 antennas
+</p>
+
+Update this parameter in the following flowgraphs:
+Phase‑synchronization and calibration flowgraphs:
+* _estimate_constant_phase_offsets_and_save.grc_
+* _view_op_with_corrected_phase_offsets.grc_
+* _calculate_phase_sync_accuracy.grc_
+DoA algorithms (uncalibrated version):
+* _run_MUSIC.grc_
+* _run_RootMUSIC.grc_
+If you are running the calibrated DoA workflow, update it as well in:
+* _calibrate_lin_array.grc_
+* _run_MUSIC_calib_lin_array.grc_
+* _run_RootMUSIC_calib_lin_array.grc_
+
+No additional modifications are required—the gr‑doa blocks automatically adapt to the new array size once the number of elements is updated.
+
+### Additional Hardware Required
+To physically expand the system to 8 antennas, add the following items:
+* 4× SMA‑M to SMA‑M cables (equal length to the ones from the other setup)
+* 4× MMPX to SMA cables (equal length to the ones from the other setup)
+* 4× additional antennas, either:
+> * VERT400 (446 MHz), or
+> * VERT2450 (2.4 GHz) depending on your operating frequency
+* Updated linear array fixture capable of holding 8 antenna elements with uniform spacing (λ/2 recommended for best performance)
+Optional (but recommended depending on the band):
+* 4 additional filters to prevent aliasing
+> * For 446 MHz: Mini‑Circuits VLFG‑400+
+> * For 2.4 GHz: Mini‑Circuits SLP‑2950+
+With these additions, the full 8‑element array can be used for improved DoA accuracy, narrower beams, and higher robustness in multipath environments. The X440’s coherent architecture ensures that phase synchronization across all eight channels remains consistent as long as cables and RF paths are length‑matched.
+
 ## Actuator-control
 The actuator is an additional hardware component included in the gr-doa oot module. This robotic arm platform receives information about the transmitter through a serial USB connection, allowing it to track and follow the transmitter's location.
 Required Hardware:
