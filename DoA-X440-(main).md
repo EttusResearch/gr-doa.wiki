@@ -600,12 +600,15 @@ Phase‑synchronization and calibration flowgraphs:
 DoA algorithms (uncalibrated version):
 * _run_MUSIC.grc_
 * _run_RootMUSIC.grc_
-If you are running the calibrated DoA workflow, update it as well in:
+Calibrated DoA workflow:
 * _calibrate_lin_array.grc_
 * _run_MUSIC_calib_lin_array.grc_
 * _run_RootMUSIC_calib_lin_array.grc_
 
 No additional modifications are required—the gr‑doa blocks automatically adapt to the new array size once the number of elements is updated.
+
+**Adjusting the Sample Rate to Prevent Overflows**
+When expanding the system from 4 to 8 channels, the total streaming throughput increases significantly. Depending on your host PC, network interface, and other running processes, this may result in UHD overflows. If overflows occur during calibration or DoA processing, you can safely reduce the sample rate without compromising the phase‑synchronization quality. 
 
 ### Additional Hardware Required
 To physically expand the system to 8 antennas, add the following items:
@@ -614,15 +617,23 @@ To physically expand the system to 8 antennas, add the following items:
 * 4× additional antennas, either:
 > * VERT400 (446 MHz), or
 > * VERT2450 (2.4 GHz) depending on your operating frequency
-* Updated linear array fixture capable of holding 8 antenna elements with uniform spacing (λ/2 recommended for best performance)
+* 1× 8‑way power splitter instead of the 4‑way splitter used in the original setup
+> This is required for proper calibration, since the reference tone must again be distributed equally to all receive channels.
+* Updated linear array fixture for 8 uniformly spaced elements (λ/2 recommended)
 Optional (but recommended depending on the band):
 * 4 additional filters to prevent aliasing
 > * For 446 MHz: Mini‑Circuits VLFG‑400+
 > * For 2.4 GHz: Mini‑Circuits SLP‑2950+
-With these additions, the full 8‑element array can be used for improved DoA accuracy, narrower beams, and higher robustness in multipath environments. The X440’s coherent architecture ensures that phase synchronization across all eight channels remains consistent as long as cables and RF paths are length‑matched.
+
+With these additions, the full 8‑element array can be used for improved DoA accuracy, narrower beams, and higher robustness in multipath environments. The X440’s coherent architecture preserves relative phase as long as equal‑length RF paths are maintained.
 
 ### Connecting 8 Antennas to the X440
-When extending the system from 4 to 8 antennas, the cabling process follows the exact same logic as the guide for 4 anennas—simply continued to all eight receive ports. The X440 provides eight MMPX input ports (A0–B3), which must be connected in sequential order using equal‑length cables to maintain phase coherence.
+When extending from 4 to 8 channels, the connection procedure remains the same—you simply continue with the next four ports. The X440 provides eight RX ports organized in two banks of four:
+
+**Bank A:** A0, A1, A2, A3
+**Bank B:** B0, B1, B2, B3
+
+Note: The X440 does not use port labels A4–A7. After A3, the next port is B0. 
 **Connecting the MMPX Cables to the X440 (8‑Channel Version)**
 After preparing the eight MMPX‑to‑SMA cables:
 Connect each MMPX connector to the X440’s RX ports from left to right.
