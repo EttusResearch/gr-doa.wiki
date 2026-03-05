@@ -8,6 +8,7 @@ A Demo of Phase Synchronization Capability of Ettus Research's X440 USRP
 - [Relative Phase Offset Estimation and Correction](#relative-phase-offset-estimation-and-correction) 
 - [Direction-of-arrival Estimation: An Application](#direction-of-arrival-estimation-an-application) 
 - [Acutator Control](#Actuator-control)
+- [Extending the Array from 4 to 8 Antennas](#Extending-the-Array-from-4-to-8-Antennas)
 - [Conclusion](#conclusion) 
 - [References](#references)
 
@@ -37,6 +38,9 @@ Figure 2: Linear Antenna Array Configuration for DoA Demonstration with the X440
 The Demo Setup (Figure 2) shows the actual antenna array configuration used for direction‑of‑arrival (DoA) experiments. After calibration, the X440 receives signals from four spatially separated antennas whose outputs are now phase‑aligned. This enables algorithms such as MUSIC or RootMUSIC to reliably estimate the angle of arrival of a transmitter. Without the initial calibration, the array response would be distorted, leading to incorrect angle estimates.
 
 # Hardware
+This section lists all hardware components required for the system and specifies what we used during testing.
+If you plan to operate the setup with 8 antennas instead of 4, you will also need the additional components described in [extending-the-Array-from-4-to-8-Antennas](#Extending-the-Array-from-4-to-8-Antennas).
+In particular, make sure to get an 8‑way RF splitter instead of the 4‑way splitter required for the 4‑channel configuration.
 ### Computer
 * **1 Computer** with GNU Radio & UHD installed  
 Interfaces used:  
@@ -73,6 +77,7 @@ The setup was tested on the following desktop configuration:
 * **4 SMA-M to SMA-M cables** – same length for better phase alignment we used ([783470-01](https://www.ni.com/en-gb/shop/category/cables.html?productId=118187), 2 m)  
 * **4 MMPX to SMA cables** – same length [MMPX-SMA](https://www.mouser.de/ProductDetail/HUBER%2bSUHNER/MF86-11MMPX-11SMA-152mm?qs=Cv1v43EOJprWBJDb0Te%2FSQ%3D%3D)
 * **1 [four-way power splitter](https://www.minicircuits.com/WebStore/dashboard.html?model=ZFRSC-4-842-S%2B&srsltid=AfmBOooS3_Lu_7jVHpr9e7fFdGyr3IMKG4-T3uaiFyuWWtc10oxXNrpw)** (e.g., Mini-Circuits ZFRSC-4-842+)  
+> * _Get a 8-way splitter instead if you are setting up the 8 antenna system instead_
 * 5 antennas: either **[VERT400](https://www.ettus.com/all-products/vert400/)** (446 MHz) or **[VERT2450](https://www.ettus.com/all-products/vert2450/)** (2.4 GHz), depending on the target frequency band
     * The better results where achived with the 2.4 GHz antennas
 * A **linear array fixture** with adjustable antenna element spacing, equipped with four equal-length SMA‑M to MMPX cables to connect the antennas—secured by the fixture—to the TX/RX ports of the X440.  
