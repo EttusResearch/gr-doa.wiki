@@ -39,7 +39,7 @@ The Demo Setup (Figure 2) shows the actual antenna array configuration used for 
 
 # Hardware
 This section lists all hardware components required for the system and specifies what we used during testing.
-If you plan to operate the setup with 8 antennas instead of 4, you will also need the additional components described in [extending-the-Array-from-4-to-8-Antennas](#Extending-the-Array-from-4-to-8-Antennas).
+If you plan to operate the setup with 8 antennas instead of 4, you will also need the additional components described in [extending the Array from 4 to 8 Antennas](#Extending-the-Array-from-4-to-8-Antennas).
 In particular, make sure to get an 8‑way RF splitter instead of the 4‑way splitter required for the 4‑channel configuration.
 ### Computer
 * **1 Computer** with GNU Radio & UHD installed  
