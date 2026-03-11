@@ -147,7 +147,7 @@ Terminator allows you to:
 
 # Installation Guide for GNU Radio, UHD & the gr‐doa OOT Module
 This section provides a quick and straightforward method to install the gr-doa Out-Of-Tree (OOT) module system-wide. It is ideal for users who want to get started immediately without managing multiple versions or custom environments. By following these steps, you will have the module compiled and integrated with GNU Radio using the default system paths.
-## Short Installation
+
 ### Install All Required Dependencies
 ```bash
 sudo apt update
@@ -164,6 +164,8 @@ python3-opengl python3-pyqt5 python3-requests python3-scipy python3-setuptools p
 python3-sphinx python3-yaml python3-zmq python3-ruamel.yaml swig wget python3-pygccxml libjs-mathjax \
 python3-pyqtgraph xvfb
 ``` 
+## Short Installation
+
 ### Create a Working Directory
 ```bash
 cd $HOME
