@@ -398,7 +398,7 @@ source venv/bin/activate
 
 # Upgrade pip and install Python dependencies
 pip install --upgrade pip
-pip install "numpy<2" scipy oct2py pyserial
+pip install "numpy<2" scipy oct2py pyserial pyyaml
 ```
 
 ### Build and Install gr-doa
