@@ -577,7 +577,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
 <p align="center">
   <img
     alt="Interpretation of the direction compared to the compass"
-    src="https://github.com/user-attachments/assets/c4820e14-091a-43ef-bd37-bef8026f8886"
+    src="https://github.com/user-attachments/assets/3ccc026a-203d-4538-8b6a-96a2fbb45a99"
     width="100%">
   <br>
   Figure 9: Interpretation of the direction compared to the compass
@@ -673,6 +673,25 @@ This preserves the correct spatial indexing of the antenna array, ensuring that 
 
 
 ## Actuator-control
+### Install and setup access rights
+```bash
+
+# Install the camera dependency
+sudo apt install python3-opencv
+
+# Add the current user to the 'dialout' group
+# (required for accessing serial ports)
+sudo usermod -a -G dialout $USER
+
+# Add the current user to the 'video' group
+# (required for accessing video devices)
+sudo usermod -a -G video $USER
+
+# Reboot the system so the group changes take effect
+sudo reboot
+
+```
+
 The actuator is an additional hardware component included in the gr-doa oot module. This robotic arm platform receives information about the transmitter through a serial USB connection, allowing it to track and follow the transmitter's location.
 Required Hardware:
 * BBC Micro:Bit 
