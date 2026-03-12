@@ -232,7 +232,7 @@ cd gr-doa
 python3 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
-pip install "numpy<2" scipy oct2py pyserial pyyaml
+pip install "numpy<2" scipy oct2py pyserial pyyaml matplotlib
 ```
 ### Build, Test and install gr-doa
 ```bash
@@ -398,7 +398,7 @@ source venv/bin/activate
 
 # Upgrade pip and install Python dependencies
 pip install --upgrade pip
-pip install "numpy<2" scipy oct2py pyserial pyyaml
+pip install "numpy<2" scipy oct2py pyserial pyyaml matplotlib
 ```
 
 ### Build and Install gr-doa
