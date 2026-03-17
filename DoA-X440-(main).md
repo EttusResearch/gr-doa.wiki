@@ -516,8 +516,8 @@ Figure 6: Running the programms in multiple consoles
 <br/>
 
 * **Now run the newly created run_DoA_transmitter.py. Keep it running for the next steps.**
-* In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
-* In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
+* In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph. Close the popup-window afterwards. 
+* In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected. Close the popup-window afterwards.
 
 <img src="https://github.com/user-attachments/assets/fe94de49-abda-4028-b379-1b39da3881e0" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
 
