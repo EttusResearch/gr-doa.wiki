@@ -491,7 +491,7 @@ Figure 5: Overview of the calibration setup deployed
 
 ### Configure the Transmitter
 * On the host PC connected to the **transmitter**, open the GNU Radio flowgraph:
-`gr-doa/apps/Narrowband-Flowgraphs/run_DoA_transmitter.grc`
+`gr-doa/apps/Narrowband-Flowgraphs/phase_offset_measurement_correction/run_DoA_transmitter.grc`
 To open the file, launch **GNU Radio Companion**, go to **File → Open**, and select the flowgraph.  
 Next, adjust the following parameters in the `input_variables` block to match your specific use case:
 
