@@ -514,16 +514,18 @@ Next, adjust the following parameters in the `input_variables` block to match yo
 <br/>
 Figure 6: Running the programms in multiple consoles 
 <br/>
-<br/>
 
+* **Now run the newly created run_DoA_transmitter.py. Keep it running for the next steps.**
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph.
 * In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected.
-* Open `calculate_phase_sync_accuracy.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
-<img src="https://github.com/user-attachments/assets/d27e99be-3a46-4af3-9d9e-311a0cbd0900" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
+<img src="https://github.com/user-attachments/assets/fe94de49-abda-4028-b379-1b39da3881e0" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
+
 <br/>
 Figure 7: view_op_with_corrected_phase_offsets.grc
 <br/>
+
+* Now open calculate_phase_sync_accuracy.grc in apps/Narrowband-Flowgraphs/phase_offset_measurement_correction to view the measured phase offsets. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
 
 The relative phase offsets between antenna ports are now estimated and stored for use in an applicaiton for the X440. It can now receive signals to be processed by any array signal processing application that requires accurate phase synchronization between receive channels. To demonstrate this feature, we will show two direction-of-arrival (DoA) estimation algorithms in action. 
 
