@@ -508,7 +508,7 @@ Next, adjust the following parameters in the `input_variables` block to match yo
 
   After setting the parameters, **generate the Python file** for the flowgraph by clicking the **Build (gear icon)** button in the GNU Radio GUI.  
   Once the Python file is created, you can **run the transmitter** by executing the generated Python script in a seperated console. <br>
-  **Best Practice:** Run all flowgraphs as Python scripts in separate consoles rather than directly from the GNU Radio GUI.
+  **!! Best Practice: Run all flowgraphs as Python scripts in separate consoles rather than directly from the GNU Radio GUI. !!**
 
 <img width="960" height="504" alt="grafik" src="https://github.com/user-attachments/assets/3cae75fc-f3b3-4c7e-86c2-35f19a4885a5" />
 <br/>
@@ -517,12 +517,16 @@ Figure 6: Running the programms in multiple consoles
 
 * **Now run the newly created run_DoA_transmitter.py. Keep it running for the next steps.**
 * In the host PC connected to the receiver, open `estimate_constant_phase_offsets_and_save.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that tone frequency, sample rate and center frequency are the same as those at the transmitter. Configure the IP address of the radio and the path where the config file containing phase offset values will be stored. Execute the flowgraph. Close the popup-window afterwards. 
+<img alt="Screenshot 2026-03-17 at 14-28-36 Setup mp4" src="https://github.com/user-attachments/assets/22c39fc0-8cc8-4656-b0ae-21625aa3a6bb" style="max-width:50%; height:auto;" />
+<br/>
+Figure 7: estimate constant phase offsets and save
+<br/>
 * In the host PC connected to the receiver, open `view_op_with_corrected_phase_offsets.grc` in `apps/Narrowband-Flowgraphs/phase_offset_measurement_correction`. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Run the flowgraph and verify that the phases offsets are corrected. Close the popup-window afterwards.
 
-<img src="https://github.com/user-attachments/assets/fe94de49-abda-4028-b379-1b39da3881e0" alt="Figure 2: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
+<img src="https://github.com/user-attachments/assets/fe94de49-abda-4028-b379-1b39da3881e0" alt="Figure: View the X440 received streams with corrected phase offsets" style="max-width:50%; height:auto;" />
 
 <br/>
-Figure 7: view_op_with_corrected_phase_offsets.grc
+Figure 8: view_op_with_corrected_phase_offsets.grc
 <br/>
 
 * Now open calculate_phase_sync_accuracy.grc in apps/Narrowband-Flowgraphs/phase_offset_measurement_correction to view the measured phase offsets. Ensure that parameters such as sample rate, tone frequency etc. are the same values as `estimate_constant_phase_offsets_and_save.grc`. Configure the path where the config file containing corrected phase offset values will be stored. Run the flowgraph and open the config file to determine the accuracy of phase offset correction.
@@ -561,7 +565,8 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
    - **ch2 → Ant2**  
    - **ch3 → Ant3**
 4. Position the transmitter at a distance from the receiver antenna array and at a known angle.
-5. In the host PC connected to the transmitter, open `run_DoA_transmitter_WiFi.grc` in `/apps/WiFi-Flowgraphs`. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph. You can also choose to use a different transmitter if preferred.
+5. In the host PC connected to the transmitter, open `run_DoA_transmitter_WiFi.grc` in `/apps/WiFi-Flowgraphs`. Provide values for tone frequency, sample rate and center frequency. Provide the IP address of the radio. Execute the flowgraph. You can also choose to use a different transmitter if preferred. <br>
+**Important: Keep the transmitter running in the background for the entire runtime DoA estimation process.**
 6. In the host PC connected to the receiver, open `calibrate_lin_array_WiFi.grc` in `/apps/WiFi-Flowgraphs`. Configure the flowgraph settings by providing the pilot target's DoA, the radio's ip-address etc. in input_variables. Choose the same parameters as in the Relative Phase Offset Estimation and Correction step. Select the path and config filename where the antenna array calibration coefficients will be stored. Execute the flowgraph.
 7. Now, change the position of the transmitter and note the geometrical angle that is to be expected.
 8. In the host PC connected to the receiver, open `run_MUSIC_calib_lin_array_WiFi.grc` in `/apps/WiFi-Flowgraphs`. Configure the flowgraph input_variables by providing with the same parameters as in the steps before. Make sure that the RelativePhaseOffsets & AntennaCalibration files are available. Please see the documentation tab of the blocks for more information on the arguments needed. Execute the flowgraph.
@@ -573,7 +578,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
     src="https://github.com/user-attachments/assets/578b3ce9-e429-436e-af00-d6e2246d8717"
     width="50%">
   <br>
-  Figure 8: Antenna Array setup that was used for testing
+  Figure 9: Antenna Array setup that was used for testing
 </p>
 
 <p align="center">
@@ -582,7 +587,7 @@ IMPORTANT: It is strongly recommended that the antenna element separation is hal
     src="https://github.com/user-attachments/assets/3ccc026a-203d-4538-8b6a-96a2fbb45a99"
     width="100%">
   <br>
-  Figure 9: Interpretation of the direction compared to the compass
+  Figure 10: Interpretation of the direction compared to the compass
 </p>
 
 ## Extending the Array from 4 to 8 Antennas
@@ -598,7 +603,7 @@ NumArrayElements within the Struct variable in each relevant GNU Radio flowgraph
     src="https://github.com/user-attachments/assets/b62be106-68a9-46d1-95bf-0720192e665b"
     width="50%">
   <br>
-  Figure 10: Parameter to change for 8 antennas
+  Figure 11: Parameter to change for 8 antennas
 </p>
 
 Update this parameter in the following flowgraphs:
@@ -724,7 +729,7 @@ This setup enables you to control the robot arm actuators using the Micro:bit an
      width="100%"
      style="height:auto;" />
 <br/>
-Figure 11: Serial connection in GNU Radio
+Figure 12: Serial connection in GNU Radio
 <br/>
 
 
@@ -733,7 +738,7 @@ Figure 11: Serial connection in GNU Radio
      src="https://github.com/user-attachments/assets/6a5856e5-799e-479f-9e09-17391459157b"
      width="100%"
      style="height:auto;" />
-Figure 12: Actuator with camera
+Figure 13: Actuator with camera
 
 
 To further enhance the functionality, you can run the [video_overlay_streamer.py](https://github.com/EttusResearch/gr-doa/blob/main/python/doa/video_overlay_streamer.py) script, found in the `python/doa directory`, in a separate terminal window. This allows you to attach a camera to the actuator, enabling the camera to physically follow the transmitter as the robotic arm moves. By integrating a visual perspective, you gain real-time visual tracking of the transmitter, providing a comprehensive view of the environment.
